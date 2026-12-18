@@ -1,0 +1,27 @@
+{
+  "name": "نظام توزيع المراقبات الامتحانية — جامعة بابل",
+  "short_name": "المراقبات",
+  "description": "بوابة المراقبين واللجنة الامتحانية لمعرفة قاعات وأوقات المراقبة وتلقي الإشعارات الفورية",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "dir": "rtl",
+  "lang": "ar",
+  "theme_color": "#0f2447",
+  "background_color": "#0f2447",
+  "icons": [
+    {
+      "src": "/static/images/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/static/images/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

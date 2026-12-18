@@ -1,0 +1,15 @@
+venv/
+.venv/
+__pycache__/
+*.pyc
+*.pyo
+.secret_key
+.vapid_keys.json
+exam_scheduler.db-wal
+exam_scheduler.db-shm
+release_locked/
+build_tmp/
+*.spec
+deploy_pythonanywhere.zip
+1234.zip
+exam_scheduler.db
