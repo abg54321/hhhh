@@ -2620,13 +2620,19 @@ async function toggleDoctorPushSubscription() {
 
   try {
     const reg = swRegistration || (await navigator.serviceWorker.ready);
+    const appServerKey = urlBase64ToUint8Array(vapidKey);
     let sub = await reg.pushManager.getSubscription();
-    if (!sub) {
-      sub = await reg.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(vapidKey),
-      });
+    // Always re-subscribe cleanly if key changed or stale subscription exists
+    if (sub) {
+      try {
+        await sub.unsubscribe();
+      } catch (_) {}
+      sub = null;
     }
+    sub = await reg.pushManager.subscribe({
+      userVisibleOnly: true,
+      applicationServerKey: appServerKey,
+    });
     const res = await apiFetch("/api/doctor/push/subscribe", {
       method: "POST",
       body: JSON.stringify({ subscription: sub.toJSON() }),
@@ -2634,7 +2640,7 @@ async function toggleDoctorPushSubscription() {
     renderDoctorPortal(res.doctor);
     showToast(res.message, "success");
   } catch (err) {
-    showToast("تم تفعيل الإشعارات داخل التطبيق. (ملاحظة: إشعارات الخلفية تتطلب اتصال HTTPS أو localhost).", "warning");
+    showToast(`تعذر تفعيل إشعارات الخلفية: ${err.message || "يرجى التأكد من فتح التطبيق من الشاشة الرئيسية (HTTPS)."}`, "warning");
   }
 }
 

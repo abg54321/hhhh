@@ -853,11 +853,27 @@ def api_doctor_push_subscribe():
         (proctor_id, endpoint, p256dh, auth, ua, now_str),
     )
     conn.commit()
+    # Immediately send a welcome test push to confirm mobile delivery works end-to-end
+    test_delivered, _ = send_web_push_to_proctor(
+        conn,
+        proctor_id,
+        "✅ تم تفعيل إشعارات المراقبة!",
+        "ستصلك إشعارات اللجنة الامتحانية وتذكيرات القاعات مباشرة على موبايلك.",
+        url="/",
+        tag="uob-welcome-push",
+    )
+    conn.commit()
     conn.close()
+    msg = (
+        "تم تفعيل إشعارات الموبايل الفورية بنجاح! تم إرسال إشعار تجريبي إلى جهازك الآن."
+        if test_delivered > 0
+        else "تم حفظ اشتراك إشعارات الموبايل بنجاح! ستصلك إشعارات اللجنة الامتحانية هنا."
+    )
     return jsonify(
         {
             "success": True,
-            "message": "تم تفعيل إشعارات الموبايل الفورية بنجاح! ستصلك إشعارات المراقبة مباشرة على جهازك.",
+            "test_push_delivered": test_delivered > 0,
+            "message": msg,
             "doctor": build_doctor_portal_data(proctor_id),
         }
     )

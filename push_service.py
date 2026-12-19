@@ -148,7 +148,11 @@ def send_web_push_to_proctor(
         {"title": title, "body": body, "url": url, "tag": tag},
         ensure_ascii=False,
     )
-    vapid_claims = {"sub": keys.get("subject", "mailto:exam-committee@uobabylon.edu.iq")}
+    subject = keys.get("subject", "mailto:exam-committee@uobabylon.edu.iq")
+    try:
+        vapid_obj = Vapid.from_pem(keys["private_pem"].encode("utf-8"))
+    except Exception:
+        return (0, len(subs))
 
     delivered = 0
     failed = 0
@@ -163,9 +167,11 @@ def send_web_push_to_proctor(
             webpush(
                 subscription_info=sub_info,
                 data=payload,
-                vapid_private_key=keys["private_pem"],
-                vapid_claims=vapid_claims,
-                timeout=8,
+                vapid_private_key=vapid_obj,
+                vapid_claims={"sub": subject},
+                ttl=86400,
+                headers={"Urgency": "high"},
+                timeout=10,
             )
             delivered += 1
         except WebPushException as exc:
