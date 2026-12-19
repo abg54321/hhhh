@@ -12,11 +12,25 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png" />
   <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png" />
+  <script>
+    // Capture PWA install event immediately before DOM/fonts finish loading
+    window.__deferredPwaPrompt = null;
+    window.addEventListener("beforeinstallprompt", function (e) {
+      e.preventDefault();
+      window.__deferredPwaPrompt = e;
+      if (typeof window.__onPwaPromptReady === "function") {
+        window.__onPwaPromptReady(e);
+      }
+    });
+    if ("serviceWorker" in navigator) {
+      navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
+    }
+  </script>
   <title>نظام توزيع المراقبات الامتحانية — جامعة بابل</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=13" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=14" />
 </head>
 <body>
   <!-- ==================== ATHENA CODE REAL LOGO EVENT (ON REFRESH / LOGIN) ==================== -->
@@ -78,6 +92,9 @@
       </nav>
 
       <div class="sidebar-footer">
+        <button id="adminInstallPwaBtn" class="btn-doctor-portal-link" onclick="triggerPwaInstall()">
+          <span>📲</span> تثبيت على الشاشة الرئيسية
+        </button>
         <button class="btn-doctor-portal-link" data-feature="feat_doctor_portal" onclick="openLoginScreen('doctor')">
           <span>🔑</span> دخول تدريسي بكود
         </button>
@@ -1235,6 +1252,6 @@
   <!-- GLOBAL TOAST CONTAINER (visible across Admin, Login, and Doctor Portal) -->
   <div id="toastContainer" class="toast-container no-print"></div>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}?v=13"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=14"></script>
 </body>
 </html>

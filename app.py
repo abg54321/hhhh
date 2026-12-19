@@ -175,9 +175,18 @@ def security_guard():
 
 @app.after_request
 def add_security_and_nocache_headers(response):
-    response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
-    response.headers["Pragma"] = "no-cache"
-    response.headers["Expires"] = "0"
+    path = request.path or ""
+    if path.startswith("/api/"):
+        response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate, max-age=0"
+        response.headers["Pragma"] = "no-cache"
+        response.headers["Expires"] = "0"
+    elif path in ("/sw.js", "/manifest.webmanifest"):
+        # Must NOT be no-store so mobile browsers can install & update PWA reliably
+        response.headers["Cache-Control"] = "no-cache"
+    elif path.startswith("/static/images/"):
+        response.headers["Cache-Control"] = "public, max-age=86400"
+    else:
+        response.headers["Cache-Control"] = "no-cache, must-revalidate"
     response.headers["X-Frame-Options"] = "DENY"
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "same-origin"

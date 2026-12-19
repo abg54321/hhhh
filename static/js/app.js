@@ -2384,13 +2384,29 @@ function isRunningStandalone() {
 }
 
 function isIosDevice() {
-  return /iphone|ipad|ipod/i.test(navigator.userAgent || "");
+  return /iphone|ipad|ipod/i.test(navigator.userAgent || "") ||
+    (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+}
+
+function isInAppBrowser() {
+  const ua = navigator.userAgent || "";
+  return /FBAN|FBAV|Instagram|Telegram|WhatsApp|Line\/|Snapchat|TikTok|; wv\)/i.test(ua);
 }
 
 function initPwaAndServiceWorker() {
+  // Pick up early captured beforeinstallprompt event from <head>
+  if (window.__deferredPwaPrompt) {
+    deferredInstallPrompt = window.__deferredPwaPrompt;
+  }
+
+  window.__onPwaPromptReady = (e) => {
+    deferredInstallPrompt = e;
+    updatePwaInstallUI();
+  };
+
   if ("serviceWorker" in navigator) {
     navigator.serviceWorker
-      .register("/sw.js")
+      .register("/sw.js", { scope: "/" })
       .then((reg) => {
         swRegistration = reg;
       })
@@ -2400,11 +2416,13 @@ function initPwaAndServiceWorker() {
   window.addEventListener("beforeinstallprompt", (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
+    window.__deferredPwaPrompt = e;
     updatePwaInstallUI();
   });
 
   window.addEventListener("appinstalled", () => {
     deferredInstallPrompt = null;
+    window.__deferredPwaPrompt = null;
     updatePwaInstallUI();
     showToast("✅ تم تثبيت التطبيق على الشاشة الرئيسية بنجاح!", "success");
   });
@@ -2417,11 +2435,13 @@ function updatePwaInstallUI() {
   const pushOn = Boolean(currentDoctorData && currentDoctorData.push_subscribed);
 
   const loginInstallBtn = document.getElementById("loginInstallPwaBtn");
+  const adminInstallBtn = document.getElementById("adminInstallPwaBtn");
   const dpInstallBtn = document.getElementById("dpInstallPwaBtn");
   const dpBannerInstallBtn = document.getElementById("dpBannerInstallBtn");
   const dpBanner = document.getElementById("dpMobileQuickBanner");
 
   if (loginInstallBtn) loginInstallBtn.classList.toggle("hidden", installed);
+  if (adminInstallBtn) adminInstallBtn.classList.toggle("hidden", installed);
   if (dpInstallBtn) dpInstallBtn.classList.toggle("hidden", installed);
   if (dpBannerInstallBtn) dpBannerInstallBtn.classList.toggle("hidden", installed);
   if (dpBanner) dpBanner.classList.toggle("hidden", installed && pushOn);
@@ -2432,41 +2452,64 @@ async function triggerPwaInstall() {
     showToast("التطبيق مثبّت بالفعل على الشاشة الرئيسية!", "info");
     return;
   }
-  if (deferredInstallPrompt) {
-    deferredInstallPrompt.prompt();
-    const choice = await deferredInstallPrompt.userChoice;
-    if (choice && choice.outcome === "accepted") {
+
+  const promptEvent = deferredInstallPrompt || window.__deferredPwaPrompt;
+  if (promptEvent) {
+    try {
+      promptEvent.prompt();
+      const choice = await promptEvent.userChoice;
+      if (choice && choice.outcome === "accepted") {
+        deferredInstallPrompt = null;
+        window.__deferredPwaPrompt = null;
+        updatePwaInstallUI();
+      }
+      return;
+    } catch (_) {
       deferredInstallPrompt = null;
-      updatePwaInstallUI();
+      window.__deferredPwaPrompt = null;
     }
-    return;
   }
 
-  // Show clear Arabic guide modal (especially for iPhone Safari or browsers that hide automatic prompt)
+  // Show clear Arabic guide modal (In-App Browser / iPhone Safari / Android Chrome fallback)
   const guideBody = document.getElementById("pwaInstallGuideBody");
   if (guideBody) {
-    if (isIosDevice()) {
+    const pageUrl = window.location.origin;
+    if (isInAppBrowser()) {
+      guideBody.innerHTML = `
+        <div class="pwa-guide-steps">
+          <p style="font-weight:800;color:#b45309;margin-bottom:8px;">⚠️ أنت فاتح الرابط من داخل متصفح واتساب / تيليجرام / فيسبوك</p>
+          <p style="margin-bottom:10px;">المتصفح الداخلي لا يدعم التثبيت على الشاشة الرئيسية — افتحه بالمتصفح الأصلي أولاً:</p>
+          <ol style="padding-right:20px;line-height:1.9;">
+            <li>اضغط على النقاط الثلاث <strong>(⋮)</strong> أو أيقونة المتصفح بالأعلى/الأسفل.</li>
+            <li>اختر <strong>فتح في Chrome</strong> (للأندرويد) أو <strong>فتح في Safari</strong> (للآيفون).</li>
+            <li>بعدها اضغط زر <strong>«📲 تثبيت على الشاشة الرئيسية»</strong> وسيتثبّت فوراً!</li>
+          </ol>
+          <button type="button" class="btn btn-primary-bright btn-sm" style="width:100%;margin-top:10px;" onclick="copyText('${escapeJs(pageUrl)}')">
+            📋 نسخ رابط النظام لفتحه في Chrome / Safari
+          </button>
+        </div>`;
+    } else if (isIosDevice()) {
       guideBody.innerHTML = `
         <div class="pwa-guide-steps">
           <p style="font-weight:700;margin-bottom:10px;">لتثبيت النظام كتطبيق على الآيفون (Safari):</p>
           <ol style="padding-right:20px;line-height:1.9;">
-            <li>افتح الموقع في متصفح <strong>Safari</strong>.</li>
+            <li>تأكد إنك فاتح الموقع في متصفح <strong>Safari</strong> (مو كروم أو واتساب).</li>
             <li>اضغط على زر <strong>المشاركة (⬆️ Share)</strong> أسفل الشاشة.</li>
             <li>مرّر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen) ➕</strong>.</li>
             <li>اضغط <strong>إضافة (Add)</strong> — سيظهر التطبيق بأيقونته مباشرة على شاشتك الرئيسية!</li>
           </ol>
-          <p class="muted small" style="margin-top:10px;">ملاحظة: بعد التثبيت على الشاشة الرئيسية، افتح التطبيق منها ثم اضغط «تفعيل إشعارات الموبايل» لتصلك الإشعارات الفورية.</p>
         </div>`;
     } else {
       guideBody.innerHTML = `
         <div class="pwa-guide-steps">
           <p style="font-weight:700;margin-bottom:10px;">لتثبيت النظام كتطبيق على الموبايل (Android / Chrome):</p>
           <ol style="padding-right:20px;line-height:1.9;">
+            <li>تأكد إنك فاتح الرابط في متصفح <strong>Google Chrome</strong> (وليس متصفح واتساب أو التصفح المتخفي Incognito).</li>
             <li>اضغط على قائمة المتصفح <strong>(⋮)</strong> أعلى الشاشة.</li>
-            <li>اختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home screen)</strong> أو <strong>تثبيت التطبيق (Install app)</strong>.</li>
-            <li>اضغط <strong>تثبيت / إضافة</strong> — سيظهر كأيقونة تطبيق مستقل على شاشة الموبايل!</li>
+            <li>اختر <strong>تثبيت التطبيق (Install app)</strong> أو <strong>إضافة إلى الشاشة الرئيسية (Add to Home screen)</strong>.</li>
+            <li>اضغط <strong>تثبيت / إضافة</strong> — سيظهر كأيقونة تطبيق مستقل على شاشة موبايلك!</li>
           </ol>
-          <p class="muted small" style="margin-top:10px;">ملاحظة: على الشبكة المحلية، لتفعيل التثبيت الفوري بضغطة زر وإشعارات الخلفية، يفضّل فتح الموقع عبر رابط <strong>HTTPS</strong>.</p>
+          <p class="muted small" style="margin-top:10px;">💡 إذا كنت تستخدم <strong>التصفح المتخفي (Incognito)</strong> أو <strong>Samsung/Firefox</strong>، افتح الرابط بـ Chrome العادي حتى يظهر التثبيت الفوري بضغطة زر.</p>
         </div>`;
     }
   }

@@ -1,9 +1,11 @@
-const CACHE_NAME = "uob-proctor-pwa-v4";
+const CACHE_NAME = "uob-proctor-pwa-v5";
 const STATIC_ASSETS = [
-  "/static/css/style.css?v=13",
-  "/static/js/app.js?v=13",
+  "/",
+  "/static/css/style.css?v=14",
+  "/static/js/app.js?v=14",
   "/static/images/icon-192.png",
   "/static/images/icon-512.png",
+  "/static/images/apple-touch-icon.png",
   "/static/images/athena-code-logo.jpg?v=7",
   "/manifest.webmanifest"
 ];
