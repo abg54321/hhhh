@@ -2351,8 +2351,25 @@ function escapeJs(str) {
 function toggleDoctorMenu(e) {
   if (e) e.stopPropagation();
   const menu = document.getElementById("dpActionsDropdown");
+  const btn = document.getElementById("dpMenuTriggerBtn");
   if (!menu) return;
+  const willOpen = menu.classList.contains("hidden");
   menu.classList.toggle("hidden");
+  if (willOpen && btn) {
+    const rect = btn.getBoundingClientRect();
+    const vw = window.innerWidth;
+    const menuW = Math.min(260, vw - 24);
+    let leftPos = rect.left;
+    if (leftPos + menuW > vw - 12) {
+      leftPos = vw - menuW - 12;
+    }
+    if (leftPos < 12) {
+      leftPos = 12;
+    }
+    menu.style.top = `${Math.round(rect.bottom + 8)}px`;
+    menu.style.left = `${Math.round(leftPos)}px`;
+    menu.style.right = "auto";
+  }
 }
 
 function closeDoctorMenu() {
