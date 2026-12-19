@@ -1573,7 +1573,10 @@ function renderProctorsTable() {
           <td><span class="code-tag">[${escapeHtml(p.code)}]</span></td>
           <td>
             <strong>${escapeHtml(p.name)}</strong>
-            <div class="muted small">${escapeHtml(p.department || "—")} ${p.phone ? `• ${escapeHtml(p.phone)}` : ""}</div>
+            <div class="muted small">
+              ${escapeHtml(p.department || "—")} ${p.phone ? `• ${escapeHtml(p.phone)}` : ""}
+              • <span style="font-weight:700;color:#1e3a8a;">${channelLabelAr(p.notify_channel || "both")}</span>
+            </div>
           </td>
           <td><span class="badge badge-gray">${escapeHtml(p.rank_short)}</span></td>
           <td>${accessHtml}</td>
@@ -2251,10 +2254,7 @@ function renderDoctorPortal(data) {
   document.getElementById("dpRankBadge").textContent = `${p.rank_name} (${p.rank_short})`;
   document.getElementById("dpDoctorName").textContent = p.name;
 
-  const phoneInput = document.getElementById("dpPhoneInput");
-  const chSelect = document.getElementById("dpChannelSelect");
-  if (phoneInput) phoneInput.value = p.phone || "";
-  if (chSelect) chSelect.value = p.notify_channel || "both";
+  updateDoctorChannelButtonsUI(p.notify_channel || "both");
 
   const commNotes = [];
   if (p.is_exam_committee) commNotes.push("عضو اللجنة الامتحانية");
@@ -2347,31 +2347,51 @@ function escapeJs(str) {
   return String(str ?? "").replace(/\\/g, "\\\\").replace(/'/g, "\\'");
 }
 
-/* ==================== DOCTOR SELF CONTACT & REMINDER ==================== */
-async function saveDoctorOwnContact() {
-  const phone = (document.getElementById("dpPhoneInput")?.value || "").trim();
-  const notify_channel = document.getElementById("dpChannelSelect")?.value || "both";
+/* ==================== DOCTOR 3-DOTS MENU & CHANNEL PICKER ==================== */
+function toggleDoctorMenu(e) {
+  if (e) e.stopPropagation();
+  const menu = document.getElementById("dpActionsDropdown");
+  if (!menu) return;
+  menu.classList.toggle("hidden");
+}
+
+function closeDoctorMenu() {
+  const menu = document.getElementById("dpActionsDropdown");
+  if (menu) menu.classList.add("hidden");
+}
+
+document.addEventListener("click", (e) => {
+  const wrap = document.querySelector(".dp-menu-wrap");
+  if (wrap && !wrap.contains(e.target)) {
+    closeDoctorMenu();
+  }
+});
+
+function updateDoctorChannelButtonsUI(channel) {
+  const ch = channel || "both";
+  document.querySelectorAll("#dpChannelPicker .dp-channel-btn").forEach((btn) => {
+    btn.classList.toggle("active", btn.dataset.channel === ch);
+  });
+  const badge = document.getElementById("dpActiveChannelBadge");
+  if (badge) {
+    badge.textContent = channelLabelAr(ch);
+  }
+}
+
+async function selectDoctorNotifyChannel(channel) {
+  updateDoctorChannelButtonsUI(channel);
   try {
     const res = await apiFetch("/api/doctor/me/contact", {
       method: "PUT",
-      body: JSON.stringify({ phone, notify_channel }),
+      body: JSON.stringify({ notify_channel: channel }),
     });
     renderDoctorPortal(res.doctor);
     showToast(res.message, "success");
   } catch (err) {
     showToast(err.message, "error");
-  }
-}
-
-function sendDoctorSelfReminder(channel) {
-  if (!currentDoctorData || !currentDoctorData.profile) return;
-  const p = currentDoctorData.profile;
-  const phone = (document.getElementById("dpPhoneInput")?.value || p.phone || "").trim();
-  const msg = buildViberMessage(p);
-  if (channel === "whatsapp") {
-    window.open(buildWhatsAppUrl(phone, msg), "_blank", "noopener");
-  } else {
-    window.location.href = buildViberUrl(msg);
+    if (currentDoctorData?.profile) {
+      updateDoctorChannelButtonsUI(currentDoctorData.profile.notify_channel || "both");
+    }
   }
 }
 
@@ -2529,15 +2549,9 @@ function urlBase64ToUint8Array(base64String) {
 }
 
 function updateDoctorPushButtonsUI(isSubscribed) {
-  const headerBtn = document.getElementById("dpPushToggleBtn");
-  const bannerBtn = document.getElementById("dpBannerPushBtn");
-  if (headerBtn) {
-    headerBtn.textContent = isSubscribed ? "✅ الإشعارات مفعّلة" : "🔔 تفعيل إشعارات الموبايل";
-    headerBtn.classList.toggle("btn-approve", isSubscribed);
-    headerBtn.classList.toggle("btn-viber", !isSubscribed);
-  }
-  if (bannerBtn) {
-    bannerBtn.classList.toggle("hidden", isSubscribed);
+  const labelEl = document.getElementById("dpPushToggleLabel");
+  if (labelEl) {
+    labelEl.textContent = isSubscribed ? "إيقاف إشعارات الموبايل (مفعّلة ✅)" : "تفعيل إشعارات الموبايل";
   }
   updatePwaInstallUI();
 }
@@ -2917,15 +2931,16 @@ const DOCTOR_TOUR_STEPS = [
       </ul>`,
   },
   {
-    icon: "📲",
-    title: "تثبيت التطبيق وتفعيل إشعارات الموبايل",
-    selector: "#dpMobileQuickBanner",
+    icon: "⋮",
+    title: "قائمة الخيارات (التثبيت والإشعارات والطباعة)",
+    selector: "#dpMenuTriggerBtn",
     fallbackSelector: ".doc-portal-header",
     body: `
-      <p>خطوتان مهمتان على موبايلك:</p>
+      <p>اضغط على زر <strong>الثلاث نقاط (⋮)</strong> بالأعلى للوصول لجميع الأوامر:</p>
       <ul>
-        <li><strong>➕ إضافة للشاشة الرئيسية:</strong> يثبّت النظام كأيقونة تطبيق على شاشة موبايلك للوصول الفوري بضغطة واحدة.</li>
-        <li><strong>🔔 تفعيل الإشعارات:</strong> لتصلك تنبيهات اللجنة الامتحانية وتذكير قاعاتك مباشرة على موبايلك حتى لو كان التطبيق مغلقاً.</li>
+        <li><strong>📲 تثبيت على الشاشة الرئيسية:</strong> لإضافة التطبيق كأيقونة على موبايلك.</li>
+        <li><strong>🔔 تفعيل إشعارات الموبايل:</strong> لاستلام التنبيهات الفورية.</li>
+        <li><strong>🖨️ طباعة جدولي & ❓ شرح البوابة & ↪ تسجيل الخروج.</strong></li>
       </ul>`,
   },
   {
@@ -2936,19 +2951,18 @@ const DOCTOR_TOUR_STEPS = [
       <p>تعرض لك إجمالي المراقبات المقررة لك، حصتك الكلية، المتبقي من رصيدك، وعدد المرات المكلّف فيها كـ <strong>مدير قاعة</strong>.</p>`,
   },
   {
-    icon: "🔔",
-    title: "صندوق الإشعارات والتنبيهات",
-    selector: "#dpNotificationsCard",
+    icon: "📱",
+    title: "اختيار تطبيق استلام الرسائل (واتساب / فايبر)",
+    selector: "#dpChannelCard",
     body: `
-      <p>تصل هنا جميع إشعارات اللجنة الامتحانية (جدولك المعتمد، تذكيرات الأيام، أو أي تنويه مهم). اضغط على أي إشعار جديد لتحديده كمقروء.</p>`,
+      <p>بضغطة زر واحدة حدّد أين تحب تستلم رسائل وتذكيرات المراقبة (<strong>واتساب</strong> أو <strong>فايبر</strong> أو كلاهما)، وسيتحدّث اختيارك تلقائياً في لوحة اللجنة الامتحانية!</p>`,
   },
   {
     icon: "📅",
-    title: "رقم هاتفك وجدول القاعات المكلّف بها",
+    title: "جدول القاعات المكلّف بها",
     selector: "#dpScheduleContainer",
     body: `
-      <p>يعرض لك جدول مراقباتك بالتفصيل: اليوم، التاريخ، الوقت، المادة، اسم القاعة وموقعها، دورك (مدير قاعة أو مراقب)، وأسماء الزملاء معك في نفس القاعة.</p>
-      <div class="tour-tip">💡 يمكنك أيضاً تحديث رقم هاتفك واختيار واتساب/فايبر وطباعة جدولك من الزر العلوي.</div>`,
+      <p>يعرض لك جدول مراقباتك بالتفصيل: اليوم، التاريخ، الوقت، المادة، اسم القاعة وموقعها، دورك (مدير قاعة أو مراقب)، وأسماء الزملاء معك في نفس القاعة.</p>`,
   },
 ];
 

@@ -1,8 +1,8 @@
-const CACHE_NAME = "uob-proctor-pwa-v5";
+const CACHE_NAME = "uob-proctor-pwa-v6";
 const STATIC_ASSETS = [
   "/",
-  "/static/css/style.css?v=14",
-  "/static/js/app.js?v=14",
+  "/static/css/style.css?v=15",
+  "/static/js/app.js?v=15",
   "/static/images/icon-192.png",
   "/static/images/icon-512.png",
   "/static/images/apple-touch-icon.png",

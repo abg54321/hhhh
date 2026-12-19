@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=14" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=15" />
 </head>
 <body>
   <!-- ==================== ATHENA CODE REAL LOGO EVENT (ON REFRESH / LOGIN) ==================== -->
@@ -658,28 +658,37 @@
           <p id="dpCollegeSubtitle">قسم البرمجيات – كلية تكنولوجيا المعلومات</p>
         </div>
       </div>
-      <div class="btn-group-sm no-print">
-        <button id="dpInstallPwaBtn" class="btn btn-approve btn-sm" onclick="triggerPwaInstall()">📲 تثبيت على الشاشة الرئيسية</button>
-        <button id="dpPushToggleBtn" class="btn btn-viber btn-sm" onclick="toggleDoctorPushSubscription()">🔔 تفعيل إشعارات الموبايل</button>
-        <button class="btn btn-white btn-sm" data-feature="feat_guided_tour" onclick="startGuidedTour('doctor', true)">❓ شرح</button>
-        <button class="btn btn-white btn-sm" onclick="window.print()">🖨️ طباعة جدولي</button>
-        <button class="btn btn-discard btn-sm" onclick="logoutCurrentUser()">↪ تسجيل الخروج</button>
+      <div class="dp-menu-wrap no-print">
+        <button id="dpMenuTriggerBtn" type="button" class="dp-dots-btn" onclick="toggleDoctorMenu(event)" title="خيارات وإعدادات التطبيق" aria-label="القائمة">
+          ⋮
+        </button>
+        <div id="dpActionsDropdown" class="dp-dropdown-menu hidden">
+          <button id="dpInstallPwaBtn" type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); triggerPwaInstall();">
+            <span>📲</span>
+            <span>تثبيت على الشاشة الرئيسية</span>
+          </button>
+          <button id="dpPushToggleBtn" type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); toggleDoctorPushSubscription();">
+            <span>🔔</span>
+            <span id="dpPushToggleLabel">تفعيل إشعارات الموبايل</span>
+          </button>
+          <button type="button" class="dp-dropdown-item" data-feature="feat_guided_tour" onclick="closeDoctorMenu(); startGuidedTour('doctor', true);">
+            <span>❓</span>
+            <span>شرح البوابة</span>
+          </button>
+          <button type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); window.print();">
+            <span>🖨️</span>
+            <span>طباعة جدولي</span>
+          </button>
+          <div class="dp-dropdown-divider"></div>
+          <button type="button" class="dp-dropdown-item danger" onclick="closeDoctorMenu(); logoutCurrentUser();">
+            <span>↪</span>
+            <span>تسجيل الخروج</span>
+          </button>
+        </div>
       </div>
     </header>
 
     <main class="doc-portal-body">
-      <!-- Mobile PWA & Push Quick Action Banner -->
-      <div id="dpMobileQuickBanner" class="dp-mobile-banner no-print">
-        <div class="dp-mobile-banner-info">
-          <strong>📲 ثبّت النظام كتطبيق على موبايلك وفعّل الإشعارات</strong>
-          <span class="small muted">لتصلك إشعارات المراقبة وتغييرات القاعات فوراً وتفتح جدولك بضغطة واحدة بدون تسجيل دخول متكرر.</span>
-        </div>
-        <div class="btn-group-sm">
-          <button id="dpBannerInstallBtn" class="btn btn-primary-bright btn-sm" onclick="triggerPwaInstall()">➕ إضافة للشاشة الرئيسية</button>
-          <button id="dpBannerPushBtn" class="btn btn-approve btn-sm" onclick="toggleDoctorPushSubscription()">🔔 تفعيل الإشعارات</button>
-        </div>
-      </div>
-
       <div class="doc-welcome-card">
         <div class="doc-welcome-info">
           <div class="doc-badge-row">
@@ -713,26 +722,31 @@
         <div id="dpNotificationsList" class="dp-notif-list"></div>
       </div>
 
-      <!-- Doctor Self-Service Phone & Notification Preference Card -->
-      <div class="card no-print" style="margin-top: 16px;">
-        <h3 class="card-title">📱 رقم الهاتف وتفضيل إشعارات المراقبة (واتساب / فايبر)</h3>
-        <p class="muted small">أضف رقم هاتفك واختر التطبيق الذي تفضّل استلام إشعارات وتذكيرات المراقبة عليه:</p>
-        <div class="doc-contact-row">
-          <div class="form-group" style="flex:1;min-width:210px;margin-bottom:0;">
-            <label for="dpPhoneInput">رقم الهاتف (مثلاً 07801234567)</label>
-            <input type="text" id="dpPhoneInput" class="input" dir="ltr" placeholder="0780XXXXXXX" />
+      <!-- Doctor Preferred Messaging Channel Picker (Syncs live to Admin panel) -->
+      <div class="card no-print" style="margin-top: 16px;" id="dpChannelCard">
+        <div class="card-header-row wrap" style="margin-bottom: 10px;">
+          <div>
+            <h3 class="card-title" style="margin:0;">📱 أين تفضّل استلام رسائل المراقبة؟</h3>
+            <p class="muted small" style="margin-top:3px;">اختر التطبيق المفضّل بضغطة واحدة، وسيتحدّث تلقائياً لدى اللجنة الامتحانية:</p>
           </div>
-          <div class="form-group" style="min-width:220px;margin-bottom:0;">
-            <label for="dpChannelSelect">تطبيق استلام الإشعارات</label>
-            <select id="dpChannelSelect" class="input">
-              <option value="both">واتساب + فايبر (كلاهما)</option>
-              <option value="whatsapp">واتساب فقط (WhatsApp)</option>
-              <option value="viber">فايبر فقط (Viber)</option>
-            </select>
-          </div>
-          <button class="btn btn-approve" onclick="saveDoctorOwnContact()">✓ حفظ رقمي وتفضيل الإشعار</button>
-          <button class="btn btn-whatsapp" onclick="sendDoctorSelfReminder('whatsapp')">💬 إرسال جدولي لواتساب</button>
-          <button class="btn btn-viber" onclick="sendDoctorSelfReminder('viber')">📱 إرسال جدولي لفايبر</button>
+          <span id="dpActiveChannelBadge" class="badge badge-blue">💬+📱 واتساب وفايبر</span>
+        </div>
+        <div class="dp-channel-picker" id="dpChannelPicker">
+          <button type="button" class="dp-channel-btn ch-whatsapp" data-channel="whatsapp" onclick="selectDoctorNotifyChannel('whatsapp')">
+            <span class="ch-icon">💬</span>
+            <span>واتساب (WhatsApp)</span>
+            <span class="ch-check">✓</span>
+          </button>
+          <button type="button" class="dp-channel-btn ch-viber" data-channel="viber" onclick="selectDoctorNotifyChannel('viber')">
+            <span class="ch-icon">📱</span>
+            <span>فايبر (Viber)</span>
+            <span class="ch-check">✓</span>
+          </button>
+          <button type="button" class="dp-channel-btn ch-both" data-channel="both" onclick="selectDoctorNotifyChannel('both')">
+            <span class="ch-icon">💬📱</span>
+            <span>واتساب وفايبر معاً</span>
+            <span class="ch-check">✓</span>
+          </button>
         </div>
       </div>
 
@@ -1252,6 +1266,6 @@
   <!-- GLOBAL TOAST CONTAINER (visible across Admin, Login, and Doctor Portal) -->
   <div id="toastContainer" class="toast-container no-print"></div>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}?v=14"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=15"></script>
 </body>
 </html>

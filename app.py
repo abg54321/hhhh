@@ -730,33 +730,41 @@ def api_doctor_me():
 
 @app.route("/api/doctor/me/contact", methods=["PUT"])
 def api_doctor_update_contact():
-    """Allows a logged-in doctor to update ONLY their own phone number and preferred notification channel."""
+    """Allows a logged-in doctor to update their preferred messaging channel (WhatsApp / Viber / Both) without touching admin-managed phone."""
     if get_current_role() != "doctor" or not session.get("proctor_id"):
         return jsonify({"error": "يرجى تسجيل الدخول بكود التدريسي أولاً"}), 401
 
     data = request.get_json(force=True)
-    phone = sanitize_phone(data.get("phone", ""))
     channel = sanitize_notify_channel(data.get("notify_channel", "both"))
+    has_phone = "phone" in data
+    phone = sanitize_phone(data.get("phone", "")) if has_phone else None
 
-    if phone and len(re.sub(r"\D", "", phone)) < 7:
+    if has_phone and phone and len(re.sub(r"\D", "", phone)) < 7:
         return jsonify({"error": "يرجى إدخال رقم هاتف صحيح (على الأقل 7 أرقام)."}), 400
 
     proctor_id = int(session["proctor_id"])
     conn = get_db()
-    row = conn.execute("SELECT code, name FROM proctors WHERE id = ?", (proctor_id,)).fetchone()
+    row = conn.execute("SELECT code, name, phone FROM proctors WHERE id = ?", (proctor_id,)).fetchone()
     if not row:
         conn.close()
         return jsonify({"error": "حساب التدريسي غير موجود"}), 404
 
-    conn.execute(
-        "UPDATE proctors SET phone = ?, notify_channel = ? WHERE id = ?",
-        (phone, channel, proctor_id),
-    )
+    if has_phone:
+        conn.execute(
+            "UPDATE proctors SET phone = ?, notify_channel = ? WHERE id = ?",
+            (phone, channel, proctor_id),
+        )
+    else:
+        conn.execute(
+            "UPDATE proctors SET notify_channel = ? WHERE id = ?",
+            (channel, proctor_id),
+        )
+
     ch_ar = {"whatsapp": "واتساب", "viber": "فايبر", "both": "واتساب وفايبر"}[channel]
     log_audit(
         conn,
-        "تحديث تواصل تدريسي",
-        f"حدّث [{row['code']}] {row['name']} رقم هاتفه ({phone or 'بدون'}) وتفضيل الإشعار ({ch_ar})",
+        "تفضيل رسائل تدريسي",
+        f"اختار [{row['code']}] {row['name']} استلام رسائل المراقبة عبر ({ch_ar})",
         actor=f"doc:{row['code']}",
     )
     conn.commit()
@@ -765,7 +773,7 @@ def api_doctor_update_contact():
     return jsonify(
         {
             "success": True,
-            "message": f"تم حفظ رقم هاتفك وتفضيل الإشعارات عبر ({ch_ar}) بنجاح.",
+            "message": f"تم التحديث بنجاح! ستصلك رسائل اللجنة الامتحانية عبر ({ch_ar}).",
             "doctor": build_doctor_portal_data(proctor_id),
         }
     )
