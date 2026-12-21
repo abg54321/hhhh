@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=17" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=18" />
 </head>
 <body>
   <!-- ==================== ATHENA CODE REAL LOGO EVENT (ON REFRESH / LOGIN) ==================== -->
@@ -625,6 +625,16 @@
             </div>
           </div>
 
+          <div class="card" id="systemResetCard" style="margin-bottom: 16px; border: 1.5px solid #fecaca; background: #fffafa;">
+            <div class="card-header-row wrap">
+              <div>
+                <h3 class="card-title" style="color:#991b1b;">🔄 تصفير النظام لبداية رسمية (مع الإبقاء على أسماء التدريسيين)</h3>
+                <p class="muted small">يمسح كل بيانات التجربة (المراقبات، الأيام، أكواد الدخول، الإشعارات، المسودات، وسجل التعديلات) ويُبقي <strong>أسماء التدريسيين</strong> والألقاب العلمية والقاعات وحسابات الأدمن وإعدادات الكلية بدون تصفير قاعدة البيانات.</p>
+              </div>
+              <button class="btn btn-discard" onclick="openResetCycleModal()">🔄 تصفير النظام لبداية رسمية</button>
+            </div>
+          </div>
+
           <div class="card">
             <h3 class="card-title" style="margin-bottom: 12px;">القاعات الامتحانية المسجلة</h3>
             <div id="hallsGrid" class="halls-grid"></div>
@@ -1165,6 +1175,48 @@
     </div>
   </div>
 
+  <!-- ==================== MODAL: OFFICIAL SYSTEM RESET (KEEP PROCTORS) ==================== -->
+  <div id="resetCycleModal" class="modal-backdrop hidden no-print" onclick="closeModalOnBackdrop(event, 'resetCycleModal')">
+    <div class="modal modal-md">
+      <div class="modal-header">
+        <h3 style="color:#991b1b;">🔄 تأكيد تصفير النظام لبداية رسمية</h3>
+        <button class="icon-btn" onclick="closeModal('resetCycleModal')">×</button>
+      </div>
+      <div class="modal-body">
+        <div style="background:#fef2f2;border:1px solid #fecaca;border-radius:10px;padding:12px;margin-bottom:12px;font-size:13px;line-height:1.8;">
+          <strong style="color:#991b1b;">سيتم مسح وتصفير التالي بالكامل:</strong>
+          <ul style="margin:4px 0 8px;padding-right:18px;">
+            <li>جميع المراقبات والتكليفات الموزعة والمسودات وسجل التعديلات.</li>
+            <li>جميع أكواد دخول التدريسيين القديمة (حتى تولّد أكواداً جديدة رسمية) وأيام عدم التفرغ القديمة.</li>
+            <li>جميع الإشعارات واشتراكات إشعارات الموبايل التجريبية.</li>
+          </ul>
+          <strong style="color:#166534;">وسيبقى محفوظاً بدون مساس:</strong>
+          <span>أسماء التدريسيين (وأقسامهم وألقابهم وأرقامهم)، الألقاب العلمية، حسابات الأدمن، وإعدادات الكلية.</span>
+        </div>
+
+        <div class="checkbox-row" style="margin-bottom:12px;">
+          <label class="check-card">
+            <input type="checkbox" id="rcKeepHalls" checked />
+            <span>الإبقاء على القاعات الامتحانية المسجلة</span>
+          </label>
+          <label class="check-card">
+            <input type="checkbox" id="rcKeepDays" />
+            <span>الإبقاء على الأيام الامتحانية الحالية</span>
+          </label>
+        </div>
+
+        <div class="form-group">
+          <label for="rcConfirmInput">للتأكيد، اكتب كلمة <strong>تصفير</strong> في الخانة التالية:</label>
+          <input type="text" id="rcConfirmInput" class="input" placeholder="اكتب: تصفير" autocomplete="off" />
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-white" onclick="closeModal('resetCycleModal')">إلغاء</button>
+        <button class="btn btn-discard" onclick="submitSystemResetCycle()">✓ تأكيد التصفير والبدء من جديد</button>
+      </div>
+    </div>
+  </div>
+
   <!-- ==================== MODAL: DUAL LOGIN OVERLAY (ADMIN / DOCTOR CODE) ==================== -->
   <div id="loginModal" class="login-overlay hidden no-print">
     <div class="login-card login-card-branded">
@@ -1266,6 +1318,6 @@
   <!-- GLOBAL TOAST CONTAINER (visible across Admin, Login, and Doctor Portal) -->
   <div id="toastContainer" class="toast-container no-print"></div>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}?v=17"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=18"></script>
 </body>
 </html>

@@ -1674,6 +1674,8 @@ function renderSettingsTab() {
   const canManageAdmins = Boolean(appState.auth && appState.auth.can_manage_admins);
   const addAdminBtn = document.getElementById("btnAddAdminUser");
   if (addAdminBtn) addAdminBtn.classList.toggle("hidden", !canManageAdmins);
+  const resetCard = document.getElementById("systemResetCard");
+  if (resetCard) resetCard.classList.toggle("hidden", !canManageAdmins);
 
   const adminsTbody = document.getElementById("adminsTbody");
   if (adminsTbody && appState.admins) {
@@ -2124,6 +2126,44 @@ async function deleteAdminUser(id) {
     const res = await apiFetch(`/api/admins/${id}`, { method: "DELETE" });
     applyNewState(res.state);
     showToast(res.message || "تم حذف الحساب.", "info");
+  } catch (err) {
+    showToast(err.message, "error");
+  }
+}
+
+function openResetCycleModal() {
+  const input = document.getElementById("rcConfirmInput");
+  if (input) input.value = "";
+  const kh = document.getElementById("rcKeepHalls");
+  const kd = document.getElementById("rcKeepDays");
+  if (kh) kh.checked = true;
+  if (kd) kd.checked = false;
+  openModal("resetCycleModal");
+}
+
+async function submitSystemResetCycle() {
+  const confirmText = (document.getElementById("rcConfirmInput")?.value || "").trim();
+  if (confirmText !== "تصفير") {
+    showToast("يرجى كتابة كلمة (تصفير) في خانة التأكيد أولاً.", "warning");
+    return;
+  }
+  const keep_halls = Boolean(document.getElementById("rcKeepHalls")?.checked);
+  const keep_exam_days = Boolean(document.getElementById("rcKeepDays")?.checked);
+
+  try {
+    const res = await apiFetch("/api/system/reset-cycle", {
+      method: "POST",
+      body: JSON.stringify({
+        confirm_text: confirmText,
+        keep_halls,
+        keep_exam_days,
+      }),
+    });
+    closeModal("resetCycleModal");
+    const setupStart = document.getElementById("setupStartDate");
+    if (setupStart) setupStart.dataset.initialized = "";
+    applyNewState(res.state);
+    showToast(res.message, "success");
   } catch (err) {
     showToast(err.message, "error");
   }

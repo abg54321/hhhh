@@ -2877,6 +2877,67 @@ def api_backup_restore():
     return jsonify({"success": True, "message": "تمت استعادة النسخة الاحتياطية بنجاح!", "state": build_full_state()})
 
 
+@app.route("/api/system/reset-cycle", methods=["POST"])
+@require_super_admin
+def api_system_reset_cycle():
+    """
+    Cleanly resets operational/demo data for an official new exam cycle WITHOUT resetting the DB:
+    - Keeps: proctors (names, departments, ranks, committees, phones), academic_ranks, admin_users, settings, and (by default) halls.
+    - Clears: assignments, cell_configs, notifications, push_subscriptions, snapshots, audit_logs, proctor access_codes & unavailable_dates, and (by default) exam_days.
+    - Sets demo_seeded='1' so demo rows are never re-inserted on serverless cold starts.
+    """
+    data = request.get_json(force=True)
+    confirm_text = (data.get("confirm_text") or "").strip()
+    if confirm_text != "تصفير":
+        return jsonify({"error": "يرجى كتابة كلمة (تصفير) بشكل صحيح للتأكيد."}), 400
+
+    keep_halls = bool(data.get("keep_halls", True))
+    keep_exam_days = bool(data.get("keep_exam_days", False))
+
+    conn = get_db()
+    cur = conn.cursor()
+    cur.execute("DELETE FROM assignments")
+    cur.execute("DELETE FROM cell_configs")
+    cur.execute("DELETE FROM notifications")
+    cur.execute("DELETE FROM push_subscriptions")
+    cur.execute("DELETE FROM snapshots")
+    cur.execute("DELETE FROM audit_logs")
+    cur.execute("UPDATE proctors SET access_code = NULL, unavailable_dates = '[]'")
+
+    if not keep_exam_days:
+        cur.execute("DELETE FROM exam_days")
+    if not keep_halls:
+        cur.execute("DELETE FROM halls")
+
+    cur.execute(
+        "INSERT INTO settings (key, value) VALUES ('draft_active', '0') ON CONFLICT(key) DO UPDATE SET value = '0'"
+    )
+    cur.execute(
+        "INSERT INTO settings (key, value) VALUES ('demo_seeded', '1') ON CONFLICT(key) DO UPDATE SET value = '1'"
+    )
+
+    actor = session.get("user", "admin")
+    log_audit(
+        conn,
+        "تصفير لبداية رسمية",
+        "تم تصفير النظام (المراقبات، الأكواد، الإشعارات، المسودات، السجل"
+        + ("" if keep_exam_days else "، والأيام التجريبية")
+        + ("" if keep_halls else "، والقاعات")
+        + ") مع الإبقاء على أسماء التدريسيين والألقاب وحسابات الأدمن.",
+        actor=actor,
+    )
+    conn.commit()
+    conn.close()
+
+    return jsonify(
+        {
+            "success": True,
+            "message": "تم تصفير النظام بنجاح مع الإبقاء على أسماء التدريسيين! النظام جاهز الآن للبداية الرسمية.",
+            "state": build_full_state(),
+        }
+    )
+
+
 if __name__ == "__main__":
     is_frozen = getattr(sys, "frozen", False)
     debug_mode = (not is_frozen) and (os.environ.get("FLASK_DEBUG", "1").lower() in ("1", "true", "yes"))

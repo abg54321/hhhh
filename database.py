@@ -474,7 +474,13 @@ def seed_defaults_if_empty(conn: sqlite3.Connection):
             (k, v),
         )
 
-    # 2. Academic ranks with short labels matching mockup
+    # Check if demo seed already ran (or system was officially reset) so empty tables never re-seed
+    seeded_row = cur.execute(
+        "SELECT value FROM settings WHERE key = 'demo_seeded'"
+    ).fetchone()
+    already_seeded = bool(seeded_row and seeded_row["value"] == "1")
+
+    # 2. Academic ranks with short labels matching mockup (always ensured if missing)
     rank_count = cur.execute("SELECT COUNT(*) FROM academic_ranks").fetchone()[0]
     if rank_count == 0:
         ranks = [
@@ -489,6 +495,10 @@ def seed_defaults_if_empty(conn: sqlite3.Connection):
             "INSERT INTO academic_ranks (name, short_name, default_quota, manager_priority, can_be_manager) VALUES (?, ?, ?, ?, ?)",
             ranks,
         )
+
+    if already_seeded:
+        conn.commit()
+        return
 
     # 3. Sample halls matching mockup departments
     hall_count = cur.execute("SELECT COUNT(*) FROM halls").fetchone()[0]
@@ -592,6 +602,9 @@ def seed_defaults_if_empty(conn: sqlite3.Connection):
 
         log_audit(cur, "تهيئة النظام", "تم إنشاء البيانات الأولية لكلية تكنولوجيا المعلومات - جامعة بابل")
 
+    cur.execute(
+        "INSERT INTO settings (key, value) VALUES ('demo_seeded', '1') ON CONFLICT(key) DO UPDATE SET value = '1'"
+    )
     conn.commit()
 
 
