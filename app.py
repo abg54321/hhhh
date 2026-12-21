@@ -2902,7 +2902,9 @@ def api_system_reset_cycle():
     cur.execute("DELETE FROM push_subscriptions")
     cur.execute("DELETE FROM snapshots")
     cur.execute("DELETE FROM audit_logs")
-    cur.execute("UPDATE proctors SET access_code = NULL, unavailable_dates = '[]'")
+    cur.execute(
+        "UPDATE proctors SET access_code = NULL, unavailable_dates = '[]', is_exam_committee = 0, is_scientific_committee = 0, custom_quota = NULL"
+    )
 
     if not keep_exam_days:
         cur.execute("DELETE FROM exam_days")
@@ -2920,7 +2922,7 @@ def api_system_reset_cycle():
     log_audit(
         conn,
         "تصفير لبداية رسمية",
-        "تم تصفير النظام (المراقبات، الأكواد، الإشعارات، المسودات، السجل"
+        "تم تصفير النظام (المراقبات، أعضاء اللجان الامتحانية والعلمية، الأكواد، الإشعارات، المسودات، السجل"
         + ("" if keep_exam_days else "، والأيام التجريبية")
         + ("" if keep_halls else "، والقاعات")
         + ") مع الإبقاء على أسماء التدريسيين والألقاب وحسابات الأدمن.",
