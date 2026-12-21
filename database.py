@@ -430,7 +430,7 @@ def generate_unique_access_code(conn: sqlite3.Connection, prefix: str = "UOB") -
 
 
 DEFAULT_FEATURE_FLAGS = {
-    "feat_splash_intro": "1",
+    "feat_splash_intro": "0",
     "feat_auto_distribute": "1",
     "feat_draft_mode": "1",
     "feat_hall_swap": "1",

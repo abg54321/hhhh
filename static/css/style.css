@@ -3020,3 +3020,48 @@ input:checked + .slider:before { transform: translateX(-17px); }
     grid-template-columns: 1fr;
   }
 }
+
+/* ==================== OFFICIAL UOB EXECUTIVE STYLING ==================== */
+.admin-avatar {
+  font-size: 11px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.6px;
+  color: #e5c068 !important;
+  background: #0f2447 !important;
+  border: 1.5px solid #e5c068 !important;
+}
+
+.doc-emblem {
+  font-size: 13px !important;
+  font-weight: 900 !important;
+  letter-spacing: 0.8px;
+  color: #e5c068 !important;
+  background: rgba(229, 192, 104, 0.14) !important;
+  border: 1.5px solid #e5c068 !important;
+}
+
+.ops-icon-btn {
+  width: auto !important;
+  min-width: 30px;
+  padding: 0 7px !important;
+  font-size: 11.5px !important;
+  font-weight: 700 !important;
+}
+
+.tiny-btn.promote {
+  width: auto !important;
+  padding: 0 6px !important;
+  font-size: 10.5px !important;
+  font-weight: 800 !important;
+}
+
+.ff-icon {
+  font-size: 12px !important;
+  font-weight: 800 !important;
+  color: #1e3a8a;
+}
+
+.tour-icon {
+  font-size: 15px !important;
+  font-weight: 900 !important;
+}

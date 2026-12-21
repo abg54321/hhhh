@@ -15,23 +15,22 @@ let lastSeenDoctorNotifId = 0;
 const SAVED_DOCTOR_CODE_KEY = "uob_saved_doctor_code";
 
 const FEATURE_CATALOG = [
-  { key: "feat_splash_intro", icon: "✨", title: "حدث شعار ATHENA CODE عند التحديث والدخول", desc: "تفعيل تأثير التوهج والومضة الذهبية على شعار الفريق عند فتح أو تحديث الصفحة." },
-  { key: "feat_auto_distribute", icon: "⚡", title: "التوزيع التلقائي الذكي", desc: "تفعيل زر وخوارزمية التوزيع التلقائي للمدراء والمراقبين على القاعات." },
-  { key: "feat_draft_mode", icon: "✏️", title: "وضع المسودة والتراجع (Undo)", desc: "إظهار شريط المسودة مع أزرار الحفظ والتراجع وإلغاء المسودة والرجوع للأصلي." },
-  { key: "feat_hall_swap", icon: "⇄", title: "التبادل بين قاعتين", desc: "السماح بتبديل مراقب من قاعة إلى أخرى مع مراقب مكلّف في نفس اليوم." },
-  { key: "feat_committee_deduction", icon: "🛡️", title: "خصم اللجنة الامتحانية والعلمية", desc: "تطبيق خصم المراقبات تلقائياً لأعضاء اللجان وإظهار تبويب اللجان." },
-  { key: "feat_doctor_portal", icon: "🔑", title: "بوابة التدريسي وأكواد الدخول", desc: "تفعيل توليد أكواد الدخول (UOB-XXXX) والسماح للتدريسيين بتسجيل الدخول." },
-  { key: "feat_viber_reminder", icon: "📱", title: "إرسال تذكير Viber", desc: "إظهار زر توليد ونسخ رسائل التذكير المخصصة عبر فايبر." },
-  { key: "feat_excel_export", icon: "📊", title: "تصدير ملفات Excel (.xlsx)", desc: "تفعيل تصدير المصفوفة الشاملة وكشف الحصص كملف إكسل." },
-  { key: "feat_excel_import", icon: "📥", title: "استيراد التدريسيين من Excel", desc: "السماح برفع ملف Excel (.xlsx) لإضافة التدريسيين دفعة واحدة." },
-  { key: "feat_print_pdf", icon: "🖨️", title: "الطباعة / PDF", desc: "إظهار زر الطباعة الرسمية وإصدار نسخة PDF." },
-  { key: "feat_unused_hall_toggle", icon: "🚫", title: "خيار «قاعة غير مستخدمة»", desc: "إظهار زر تعطيل القاعة في يوم معين داخل مربعات المصفوفة." },
-  { key: "feat_kpi_cards", icon: "📈", title: "بطاقات الإحصائيات العليا", desc: "إظهار البطاقات الست (نسبة الاكتمال، الموزعين، الشواغر، القاعات...)." },
-  { key: "feat_rank_summary", icon: "🎓", title: "ملخص الحصص حسب اللقب العلمي", desc: "إظهار شريط توزيع الحصص (أ.د.، أ.م.د.، د.، م.م.) أسفل المصفوفة." },
-  { key: "feat_audit_log", icon: "🕒", title: "سجل التعديلات (Audit Log)", desc: "إظهار تبويب سجل التعديلات وجرس الإشعارات في الشريط العلوي." },
-  { key: "feat_semester_selector", icon: "📆", title: "محدد الفصل الدراسي", desc: "إظهار قائمة اختيار الفصل الدراسي في الشريط العلوي." },
-  { key: "feat_backup_restore", icon: "💾", title: "النسخ الاحتياطي والاستعادة", desc: "تفعيل تحميل واستعادة نسخة احتياطية لقاعدة البيانات (.db)." },
-  { key: "feat_guided_tour", icon: "❓", title: "الشروحات التفاعلية لأول دخول", desc: "عرض جولة تعريفية تشرح جميع أجزاء واجهة الأدمن والتدريسي عند أول تسجيل دخول." },
+  { key: "feat_auto_distribute", icon: "01", title: "التوزيع التلقائي الذكي", desc: "تفعيل زر وخوارزمية التوزيع التلقائي للمدراء والمراقبين على القاعات." },
+  { key: "feat_draft_mode", icon: "02", title: "وضع المسودة والتراجع (Undo)", desc: "إظهار شريط المسودة مع أزرار الحفظ والتراجع وإلغاء المسودة والرجوع للأصلي." },
+  { key: "feat_hall_swap", icon: "03", title: "التبادل بين قاعتين", desc: "السماح بتبديل مراقب من قاعة إلى أخرى مع مراقب مكلّف في نفس اليوم." },
+  { key: "feat_committee_deduction", icon: "04", title: "خصم اللجنة الامتحانية والعلمية", desc: "تطبيق خصم المراقبات تلقائياً لأعضاء اللجان وإظهار تبويب اللجان." },
+  { key: "feat_doctor_portal", icon: "05", title: "بوابة التدريسي وأكواد الدخول", desc: "تفعيل توليد أكواد الدخول (UOB-XXXX) والسماح للتدريسيين بتسجيل الدخول." },
+  { key: "feat_viber_reminder", icon: "06", title: "إرسال رسائل واتساب / فايبر والإشعارات", desc: "إظهار مركز إرسال رسائل التذكير عبر واتساب وفايبر والإشعارات." },
+  { key: "feat_excel_export", icon: "07", title: "تصدير ملفات Excel (.xlsx)", desc: "تفعيل تصدير المصفوفة الشاملة وكشف الحصص كملف إكسل." },
+  { key: "feat_excel_import", icon: "08", title: "استيراد التدريسيين من Excel", desc: "السماح برفع ملف Excel (.xlsx) لإضافة التدريسيين دفعة واحدة." },
+  { key: "feat_print_pdf", icon: "09", title: "الطباعة / PDF", desc: "إظهار زر الطباعة الرسمية وإصدار نسخة PDF." },
+  { key: "feat_unused_hall_toggle", icon: "10", title: "خيار «قاعة غير مستخدمة»", desc: "إظهار زر تعطيل القاعة في يوم معين داخل مربعات المصفوفة." },
+  { key: "feat_kpi_cards", icon: "11", title: "بطاقات الإحصائيات العليا", desc: "إظهار البطاقات الست (نسبة الاكتمال، الموزعين، الشواغر، القاعات...)." },
+  { key: "feat_rank_summary", icon: "12", title: "ملخص الحصص حسب اللقب العلمي", desc: "إظهار شريط توزيع الحصص (أ.د.، أ.م.د.، د.، م.م.) أسفل المصفوفة." },
+  { key: "feat_audit_log", icon: "13", title: "سجل التعديلات (Audit Log)", desc: "إظهار تبويب سجل التعديلات وجرس الإشعارات في الشريط العلوي." },
+  { key: "feat_semester_selector", icon: "14", title: "محدد الفصل الدراسي", desc: "إظهار قائمة اختيار الفصل الدراسي في الشريط العلوي." },
+  { key: "feat_backup_restore", icon: "15", title: "النسخ الاحتياطي والاستعادة", desc: "تفعيل تحميل واستعادة نسخة احتياطية لقاعدة البيانات." },
+  { key: "feat_guided_tour", icon: "16", title: "الشروحات التفاعلية لأول دخول", desc: "عرض جولة تعريفية تشرح جميع أجزاء واجهة الأدمن والتدريسي عند أول تسجيل دخول." },
 ];
 
 function isFeatOn(key) {
@@ -51,47 +50,8 @@ const ARABIC_DAYS_JS = [
 
 document.addEventListener("DOMContentLoaded", () => {
   initPwaAndServiceWorker();
-  initAthenaSplash();
   loadState();
 });
-
-let splashTimer = null;
-
-function initAthenaSplash() {
-  const splash = document.getElementById("athenaSplash");
-  if (!splash) return;
-  // Always play on page open/refresh (can be turned OFF anytime via Admin Settings -> feat_splash_intro)
-  scheduleSplashDismiss();
-}
-
-function scheduleSplashDismiss() {
-  if (splashTimer) clearTimeout(splashTimer);
-  splashTimer = setTimeout(() => {
-    dismissSplash();
-  }, 1900);
-}
-
-function dismissSplash() {
-  const splash = document.getElementById("athenaSplash");
-  if (!splash || splash.classList.contains("hidden")) return;
-  if (splashTimer) clearTimeout(splashTimer);
-  splash.classList.add("fade-out");
-  setTimeout(() => {
-    splash.classList.add("hidden");
-  }, 600);
-}
-
-function replayAthenaSplash() {
-  const splash = document.getElementById("athenaSplash");
-  if (!splash) return;
-  // Clone inner HTML to cleanly restart CSS keyframes
-  const html = splash.innerHTML;
-  splash.classList.remove("hidden", "fade-out");
-  splash.innerHTML = "";
-  void splash.offsetWidth;
-  splash.innerHTML = html;
-  scheduleSplashDismiss();
-}
 
 async function apiFetch(url, options = {}) {
   const headers = { "Content-Type": "application/json", ...(options.headers || {}) };
@@ -118,11 +78,6 @@ async function loadState() {
     if (data.csrf_token) csrfToken = data.csrf_token;
     featureFlags = data.features || {};
     applyFeatureFlagsToDom();
-
-    if (!isFeatOn("feat_splash_intro")) {
-      const splash = document.getElementById("athenaSplash");
-      if (splash) splash.classList.add("hidden");
-    }
 
     const role = data.auth ? data.auth.role : "guest";
     currentAuthRole = role;
@@ -284,7 +239,7 @@ function renderKpisAndDraftBanner() {
 
   if (draft.active) {
     banner.classList.remove("saved-state");
-    badge.textContent = "✏️ وضع تعديل المسودة نشط";
+    badge.textContent = "وضع تعديل المسودة نشط";
     info.textContent = "يمكنك إجراء التعديلات على التوزيع حالياً، وسيتم اعتمادها عند الحفظ.";
   } else {
     banner.classList.add("saved-state");
@@ -433,7 +388,7 @@ function renderMatrixTable() {
     <tr>
       <th class="col-day-th">اليوم والتاريخ<br/><small style="font-weight:600;color:#475569;">الجلسة والمادة</small></th>
       ${hallHeaderHtml}
-      <th class="col-ops-th">العمليات ⚙️</th>
+      <th class="col-ops-th">العمليات </th>
     </tr>
   `;
 
@@ -451,7 +406,7 @@ function renderMatrixTable() {
             return `
               <td class="m-cell-unused">
                 <div class="unused-box" onclick="updateCellConfig(${day.id}, ${hall.id}, ${reqProctors}, true)" title="اضغط لإعادة تفعيل القاعة في هذا اليوم">
-                  <span class="unused-icon">🚫</span>
+                  
                   <strong>قاعة غير مستخدمة</strong>
                   <small>اضغط للتفعيل</small>
                 </div>
@@ -506,7 +461,7 @@ function renderMatrixTable() {
                     ${
                       !isMgr
                         ? `<button class="tiny-btn promote" title="تعيين كـ مدير القاعة"
-                             onclick="promoteToManager(${a.id})">⭐</button>`
+                             onclick="promoteToManager(${a.id})">مدير</button>`
                         : ""
                     }
                     <button class="tiny-btn" title="${isMgr ? "تغيير مدير القاعة" : "تبديل"}"
@@ -526,7 +481,7 @@ function renderMatrixTable() {
           const pickManagerBtn = missingMgr
             ? `<button class="btn-pick-manager no-print"
                  onclick="openPicker({mode:'add', exam_day_id:${day.id}, hall_id:${hall.id}, role:'manager', allow_role_switch:true, day_label:'${escapeJs(day.day_name + ' ' + day.short_date)}', hall_name:'${escapeJs(hall.name)}'})">
-                 ⭐ اختيار مدير القاعة
+                 اختيار مدير القاعة
                </button>`
             : "";
 
@@ -548,7 +503,7 @@ function renderMatrixTable() {
                 ${
                   isFeatOn("feat_unused_hall_toggle")
                     ? `<button class="btn-cell-unused-toggle" title="تعطيل القاعة في هذا اليوم (قاعة غير مستخدمة)"
-                         onclick="updateCellConfig(${day.id}, ${hall.id}, ${reqProctors}, false)">☐</button>`
+                         onclick="updateCellConfig(${day.id}, ${hall.id}, ${reqProctors}, false)"></button>`
                     : ""
                 }
               </div>
@@ -561,11 +516,10 @@ function renderMatrixTable() {
         <tr>
           <td class="day-td">
             <div class="day-line-top">
-              <span>📅</span>
               <span>${escapeHtml(day.day_name)} ${escapeHtml(day.short_date)}</span>
             </div>
-            <div class="day-line-time">🕒 ${escapeHtml(day.exam_time)}</div>
-            ${day.subject_note ? `<div class="day-line-subj">📖 ${escapeHtml(day.subject_note)}</div>` : ""}
+            <div class="day-line-time">${escapeHtml(day.exam_time)}</div>
+            ${day.subject_note ? `<div class="day-line-subj">${escapeHtml(day.subject_note)}</div>` : ""}
           </td>
           ${cellsHtml}
           <td class="ops-td">
@@ -575,8 +529,8 @@ function renderMatrixTable() {
                   ? `<button class="ops-icon-btn" title="توزيع تلقائي للمقاعد الشاغرة في هذا اليوم فقط" onclick="runAutoDistribute(false, ${day.id})">⇄</button>`
                   : ""
               }
-              <button class="ops-icon-btn" title="تعديل اليوم والمادة والوقت" onclick="openExamDayModal(${day.id})">✏️</button>
-              <button class="ops-icon-btn danger" title="تفريغ تكليفات هذا اليوم" onclick="clearSingleDay(${day.id}, '${escapeJs(day.day_name + ' ' + day.short_date)}')">🗑️</button>
+              <button class="ops-icon-btn" title="تعديل اليوم والمادة والوقت" onclick="openExamDayModal(${day.id})">تعديل</button>
+              <button class="ops-icon-btn danger" title="تفريغ تكليفات هذا اليوم" onclick="clearSingleDay(${day.id}, '${escapeJs(day.day_name + ' ' + day.short_date)}')">تفريغ</button>
             </div>
           </td>
         </tr>
@@ -789,7 +743,7 @@ function filterPickerList() {
         <div>
           <div style="font-weight:800;font-size:13.5px;">
             <span class="code-tag">[${escapeHtml(p.code)}]</span> ${escapeHtml(p.name)}
-            <span class="badge badge-amber" style="margin-right:4px;">📍 ${escapeHtml(sameHallNote)}</span>
+            <span class="badge badge-amber" style="margin-right:4px;">${escapeHtml(sameHallNote)}</span>
           </div>
           <div class="muted small" style="margin-top:3px;">
             ${escapeHtml(p.rank_short)} • ${escapeHtml(p.department || "")} — سينتقل كل منهما إلى قاعة الآخر فوراً
@@ -806,7 +760,7 @@ function filterPickerList() {
   } else {
     if (pickerSwapMode === "all" || pickerSwapMode === "free") {
       if (avail.length > 0 && pickerSwapMode === "all") {
-        htmlParts.push(`<div class="picker-section-title">✅ مراقبون متاحون اليوم (غير مكلّفين في أي قاعة)</div>`);
+        htmlParts.push(`<div class="picker-section-title">مراقبون متاحون اليوم (غير مكلّفين في أي قاعة)</div>`);
       }
       htmlParts.push(...avail.map(renderFreeItem));
     }
@@ -1000,9 +954,9 @@ function buildViberUrl(msg) {
 }
 
 function channelLabelAr(ch) {
-  if (ch === "whatsapp") return "💬 واتساب فقط";
-  if (ch === "viber") return "📱 فايبر فقط";
-  return "💬+📱 واتساب وفايبر";
+  if (ch === "whatsapp") return "واتساب فقط";
+  if (ch === "viber") return "فايبر فقط";
+  return "واتساب وفايبر";
 }
 
 function openViberModal() {
@@ -1144,19 +1098,19 @@ function renderViberList() {
               <strong>[${escapeHtml(p.code)}] ${escapeHtml(p.name)}</strong>
               <span class="muted small" style="margin-right:6px;">${escapeHtml(p.phone || "بدون رقم هاتف")}</span>
               <span class="badge badge-blue" style="margin-right:4px;">${channelLabelAr(ch)}</span>
-              ${p.push_subscribed ? `<span class="badge badge-green" style="margin-right:4px;">🔔 موبايل مفعّل</span>` : ""}
+              ${p.push_subscribed ? `<span class="badge badge-green" style="margin-right:4px;">موبايل مفعّل</span>` : ""}
             </div>
             <div class="btn-group-sm">
-              <button class="btn btn-primary-bright btn-sm" onclick="sendInstantNotification('single', ${p.id})">🔔 إشعار فوري</button>
-              <button class="btn btn-white btn-sm" onclick="copyProctorViberMessage(${p.id})">📋 نسخ</button>
+              <button class="btn btn-primary-bright btn-sm" onclick="sendInstantNotification('single', ${p.id})">إشعار فوري</button>
+              <button class="btn btn-white btn-sm" onclick="copyProctorViberMessage(${p.id})">نسخ</button>
               ${
                 ch !== "viber"
-                  ? `<a class="btn btn-whatsapp btn-sm" href="${waLink}" target="_blank" rel="noopener">💬 واتساب</a>`
+                  ? `<a class="btn btn-whatsapp btn-sm" href="${waLink}" target="_blank" rel="noopener">واتساب</a>`
                   : ""
               }
               ${
                 ch !== "whatsapp"
-                  ? `<a class="btn btn-viber btn-sm" href="${viberLink}">📱 فايبر</a>`
+                  ? `<a class="btn btn-viber btn-sm" href="${viberLink}">فايبر</a>`
                   : ""
               }
             </div>
@@ -1447,18 +1401,18 @@ function renderCommitteesTab() {
       <div style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
         <span class="badge badge-purple" title="الرصيد الأساسي − الخصم = الفعلي">${p.base_quota} − ${p.committee_deduction} = ${p.effective_quota}</span>
         <button class="btn btn-discard btn-sm" title="إزالة من ${label} وإرجاع الحصة"
-          onclick="quickToggleCommittee(${p.id}, '${field}', false)">✕ إزالة</button>
+          onclick="quickToggleCommittee(${p.id}, '${field}', false)">إزالة</button>
       </div>
     </div>`;
 
   document.getElementById("committeeMembersList").innerHTML = `
-    <h4 style="font-size:13.5px;margin-bottom:8px;color:var(--navy);">🛡️ أعضاء اللجنة الامتحانية (${examMembers.length})</h4>
+    <h4 style="font-size:13.5px;margin-bottom:8px;color:var(--navy);">أعضاء اللجنة الامتحانية (${examMembers.length})</h4>
     ${
       examMembers.length
         ? examMembers.map((p) => renderMemberCard(p, "is_exam_committee", "اللجنة الامتحانية")).join("")
         : `<p class="muted small" style="margin-bottom:10px;">لا يوجد أعضاء مضافون للجنة الامتحانية حالياً — اختر تدريسي أعلاه لإضافته.</p>`
     }
-    <h4 style="font-size:13.5px;margin:14px 0 8px;color:var(--navy);">🔬 أعضاء اللجنة العلمية (${sciMembers.length})</h4>
+    <h4 style="font-size:13.5px;margin:14px 0 8px;color:var(--navy);">أعضاء اللجنة العلمية (${sciMembers.length})</h4>
     ${
       sciMembers.length
         ? sciMembers.map((p) => renderMemberCard(p, "is_scientific_committee", "اللجنة العلمية")).join("")
@@ -1562,11 +1516,11 @@ function renderProctorsTable() {
         ? `
           <div class="access-code-box">
             <span class="access-code-pill">${escapeHtml(p.access_code)}</span>
-            <button class="tiny-btn" title="نسخ كود الدخول لإرساله للدكتور" onclick="copyText('${escapeJs(p.access_code)}')">📋</button>
-            <button class="tiny-btn" title="توليد كود جديد" onclick="generateAccessCode(${p.id})">🔄</button>
+            <button class="tiny-btn" title="نسخ كود الدخول لإرساله للدكتور" onclick="copyText('${escapeJs(p.access_code)}')">نسخ</button>
+            <button class="tiny-btn" title="توليد كود جديد" onclick="generateAccessCode(${p.id})">تجديد</button>
             <button class="tiny-btn del" title="إلغاء الكود" onclick="revokeAccessCode(${p.id})">×</button>
           </div>`
-        : `<button class="btn btn-white btn-sm" onclick="generateAccessCode(${p.id})">🔑 إنشاء كود</button>`;
+        : `<button class="btn btn-white btn-sm" onclick="generateAccessCode(${p.id})">إنشاء كود</button>`;
 
       return `
         <tr>
@@ -1692,7 +1646,7 @@ function renderSettingsTab() {
           <td>
             ${
               canManageAdmins
-                ? `<button class="btn btn-white btn-sm" onclick="openAdminModal(${adm.id})">🔑 تعديل / كلمة المرور</button>
+                ? `<button class="btn btn-white btn-sm" onclick="openAdminModal(${adm.id})">تعديل / كلمة المرور</button>
                    <button class="btn btn-discard btn-sm" onclick="deleteAdminUser(${adm.id})">حذف</button>`
                 : `<span class="muted small">للقراءة فقط</span>`
             }
@@ -1733,7 +1687,7 @@ async function toggleFeatureFlag(key, enabled, title) {
       body: JSON.stringify({ [key]: enabled ? "1" : "0" }),
     });
     applyNewState(res.state);
-    showToast(`${enabled ? "✅ تم تشغيل" : "⛔ تم إطفاء"}: ${title}`, enabled ? "success" : "info");
+    showToast(`${enabled ? "تم تشغيل" : "تم إطفاء"}: ${title}`, enabled ? "success" : "info");
   } catch (err) {
     showToast(err.message, "error");
   }
@@ -2219,9 +2173,6 @@ async function handleAdminLogin() {
     });
     currentAuthRole = "admin";
     stopDoctorNotificationPolling();
-    if (isFeatOn("feat_splash_intro")) {
-      replayAthenaSplash();
-    }
     document.getElementById("loginModal").classList.add("hidden");
     document.getElementById("doctorPortal").classList.add("hidden");
     document.getElementById("adminAppShell").classList.remove("hidden");
@@ -2253,9 +2204,6 @@ async function handleDoctorLogin() {
       localStorage.removeItem(SAVED_DOCTOR_CODE_KEY);
     }
     currentAuthRole = "doctor";
-    if (isFeatOn("feat_splash_intro")) {
-      replayAthenaSplash();
-    }
     document.getElementById("loginModal").classList.add("hidden");
     document.getElementById("adminAppShell").classList.add("hidden");
     renderDoctorPortal(res.doctor);
@@ -2331,19 +2279,19 @@ function renderDoctorPortal(data) {
       return `
         <div class="dp-schedule-card">
           <div>
-            <div style="font-size:15px;font-weight:800;color:var(--navy);">📅 ${escapeHtml(item.day_name)} ${escapeHtml(item.short_date)}</div>
+            <div style="font-size:15px;font-weight:800;color:var(--navy);">${escapeHtml(item.day_name)} ${escapeHtml(item.short_date)}</div>
             <div class="muted small">${escapeHtml(item.exam_date)}</div>
-            <div style="font-size:12.5px;font-weight:700;color:#475569;margin-top:3px;">🕒 ${escapeHtml(item.exam_time)}</div>
-            ${item.subject_note ? `<div style="font-size:12.5px;font-weight:700;color:var(--blue-bright);margin-top:2px;">📖 ${escapeHtml(item.subject_note)}</div>` : ""}
+            <div style="font-size:12.5px;font-weight:700;color:#475569;margin-top:3px;">${escapeHtml(item.exam_time)}</div>
+            ${item.subject_note ? `<div style="font-size:12.5px;font-weight:700;color:var(--blue-bright);margin-top:2px;">${escapeHtml(item.subject_note)}</div>` : ""}
           </div>
           <div>
-            <div class="dp-hall-highlight">🚪 ${escapeHtml(item.hall_name)}</div>
-            ${item.hall_location ? `<div class="small muted" style="margin-top:4px;">📍 الموقع: ${escapeHtml(item.hall_location)}</div>` : ""}
-            <div class="dp-colleagues">👥 الزملاء في القاعة: ${colHtml}</div>
+            <div class="dp-hall-highlight">${escapeHtml(item.hall_name)}</div>
+            ${item.hall_location ? `<div class="small muted" style="margin-top:4px;">الموقع: ${escapeHtml(item.hall_location)}</div>` : ""}
+            <div class="dp-colleagues">الزملاء في القاعة: ${colHtml}</div>
           </div>
           <div>
             <span class="badge ${item.role === "manager" ? "badge-green" : "badge-blue"}" style="font-size:13px;padding:5px 12px;">
-              ${item.role === "manager" ? "⭐ مدير القاعة" : "👤 مراقب"}
+              ${item.role === "manager" ? "مدير القاعة" : "مراقب"}
             </span>
           </div>
         </div>`;
@@ -2501,7 +2449,7 @@ function initPwaAndServiceWorker() {
     deferredInstallPrompt = null;
     window.__deferredPwaPrompt = null;
     updatePwaInstallUI();
-    showToast("✅ تم تثبيت التطبيق على الشاشة الرئيسية بنجاح!", "success");
+    showToast("تم تثبيت التطبيق على الشاشة الرئيسية بنجاح!", "success");
   });
 
   updatePwaInstallUI();
@@ -2554,15 +2502,15 @@ async function triggerPwaInstall() {
     if (isInAppBrowser()) {
       guideBody.innerHTML = `
         <div class="pwa-guide-steps">
-          <p style="font-weight:800;color:#b45309;margin-bottom:8px;">⚠️ أنت فاتح الرابط من داخل متصفح واتساب / تيليجرام / فيسبوك</p>
+          <p style="font-weight:800;color:#b45309;margin-bottom:8px;">أنت فاتح الرابط من داخل متصفح واتساب / تيليجرام / فيسبوك</p>
           <p style="margin-bottom:10px;">المتصفح الداخلي لا يدعم التثبيت على الشاشة الرئيسية — افتحه بالمتصفح الأصلي أولاً:</p>
           <ol style="padding-right:20px;line-height:1.9;">
             <li>اضغط على النقاط الثلاث <strong>(⋮)</strong> أو أيقونة المتصفح بالأعلى/الأسفل.</li>
             <li>اختر <strong>فتح في Chrome</strong> (للأندرويد) أو <strong>فتح في Safari</strong> (للآيفون).</li>
-            <li>بعدها اضغط زر <strong>«📲 تثبيت على الشاشة الرئيسية»</strong> وسيتثبّت فوراً!</li>
+            <li>بعدها اضغط زر <strong>«تثبيت على الشاشة الرئيسية»</strong> وسيتثبّت فوراً!</li>
           </ol>
           <button type="button" class="btn btn-primary-bright btn-sm" style="width:100%;margin-top:10px;" onclick="copyText('${escapeJs(pageUrl)}')">
-            📋 نسخ رابط النظام لفتحه في Chrome / Safari
+            نسخ رابط النظام لفتحه في Chrome / Safari
           </button>
         </div>`;
     } else if (isIosDevice()) {
@@ -2571,8 +2519,8 @@ async function triggerPwaInstall() {
           <p style="font-weight:700;margin-bottom:10px;">لتثبيت النظام كتطبيق على الآيفون (Safari):</p>
           <ol style="padding-right:20px;line-height:1.9;">
             <li>تأكد إنك فاتح الموقع في متصفح <strong>Safari</strong> (مو كروم أو واتساب).</li>
-            <li>اضغط على زر <strong>المشاركة (⬆️ Share)</strong> أسفل الشاشة.</li>
-            <li>مرّر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen) ➕</strong>.</li>
+            <li>اضغط على زر <strong>المشاركة (Share)</strong> أسفل الشاشة.</li>
+            <li>مرّر للأسفل واختر <strong>إضافة إلى الشاشة الرئيسية (Add to Home Screen) </strong>.</li>
             <li>اضغط <strong>إضافة (Add)</strong> — سيظهر التطبيق بأيقونته مباشرة على شاشتك الرئيسية!</li>
           </ol>
         </div>`;
@@ -2586,7 +2534,7 @@ async function triggerPwaInstall() {
             <li>اختر <strong>تثبيت التطبيق (Install app)</strong> أو <strong>إضافة إلى الشاشة الرئيسية (Add to Home screen)</strong>.</li>
             <li>اضغط <strong>تثبيت / إضافة</strong> — سيظهر كأيقونة تطبيق مستقل على شاشة موبايلك!</li>
           </ol>
-          <p class="muted small" style="margin-top:10px;">💡 إذا كنت تستخدم <strong>التصفح المتخفي (Incognito)</strong> أو <strong>Samsung/Firefox</strong>، افتح الرابط بـ Chrome العادي حتى يظهر التثبيت الفوري بضغطة زر.</p>
+          <p class="muted small" style="margin-top:10px;">إذا كنت تستخدم <strong>التصفح المتخفي (Incognito)</strong> أو <strong>Samsung/Firefox</strong>، افتح الرابط بـ Chrome العادي حتى يظهر التثبيت الفوري بضغطة زر.</p>
         </div>`;
     }
   }
@@ -2608,7 +2556,7 @@ function urlBase64ToUint8Array(base64String) {
 function updateDoctorPushButtonsUI(isSubscribed) {
   const labelEl = document.getElementById("dpPushToggleLabel");
   if (labelEl) {
-    labelEl.textContent = isSubscribed ? "إيقاف إشعارات الموبايل (مفعّلة ✅)" : "تفعيل إشعارات الموبايل";
+    labelEl.textContent = isSubscribed ? "إيقاف إشعارات الموبايل (مفعّلة )" : "تفعيل إشعارات الموبايل";
   }
   updatePwaInstallUI();
 }
@@ -2755,7 +2703,7 @@ async function refreshDoctorNotifications(manual = false) {
     const notifs = res.notifications || [];
     const newest = notifs[0];
     if (!manual && newest && newest.id > lastSeenDoctorNotifId && !newest.is_read) {
-      showToast(`🔔 ${newest.title}`, "info");
+      showToast(`${newest.title}`, "info");
       if ("Notification" in window && Notification.permission === "granted") {
         try {
           if (swRegistration) {
@@ -2800,7 +2748,7 @@ const TOUR_STORAGE_KEYS = {
 
 const ADMIN_TOUR_STEPS = [
   {
-    icon: "👋",
+    icon: "",
     title: "مرحباً بك في لوحة إدارة اللجنة الامتحانية!",
     selector: null,
     tab: "matrix",
@@ -2809,26 +2757,26 @@ const ADMIN_TOUR_STEPS = [
       <ul>
         <li>النظام يمنع تكرار نفس المراقب في قاعتين بنفس اليوم تلقائياً.</li>
         <li>يحسب الحصص حسب اللقب العلمي ويخصم حصص اللجان تلقائياً.</li>
-        <li>يمكنك إعادة هذا الشرح في أي وقت من زر <strong>«❓ شرح النظام»</strong> في الشريط العلوي.</li>
+        <li>يمكنك إعادة هذا الشرح في أي وقت من زر <strong>«شرح النظام»</strong> في الشريط العلوي.</li>
       </ul>`,
   },
   {
-    icon: "🧭",
+    icon: "",
     title: "القائمة الجانبية (التنقل بين أقسام النظام)",
     selector: ".sidebar-nav",
     tab: "matrix",
     body: `
       <p>من هنا تتنقل بين الأقسام الستة الرئيسية للنظام:</p>
       <ul>
-        <li><strong>🏠 الرئيسية (المصفوفة الشاملة):</strong> جدول توزيع المراقبين على الأيام والقاعات.</li>
-        <li><strong>📅 إعداد أيام الامتحانات:</strong> تحديد تواريخ الامتحانات وأوقاتها واستبعاد العطل.</li>
-        <li><strong>🛡️ اللجنة الامتحانية والحصص:</strong> أرصدة الألقاب العلمية وأعضاء اللجان والخصومات.</li>
-        <li><strong>👥 التدريسيون والأكواد:</strong> إدارة التدريسيين وتوليد أكواد دخول الموبايل.</li>
-        <li><strong>🕒 سجل التعديلات & ⚙️ الإعدادات:</strong> توثيق العمليات والتحكم الكامل بالنظام.</li>
+        <li><strong>الرئيسية (المصفوفة الشاملة):</strong> جدول توزيع المراقبين على الأيام والقاعات.</li>
+        <li><strong>إعداد أيام الامتحانات:</strong> تحديد تواريخ الامتحانات وأوقاتها واستبعاد العطل.</li>
+        <li><strong>اللجنة الامتحانية والحصص:</strong> أرصدة الألقاب العلمية وأعضاء اللجان والخصومات.</li>
+        <li><strong>التدريسيون والأكواد:</strong> إدارة التدريسيين وتوليد أكواد دخول الموبايل.</li>
+        <li><strong>سجل التعديلات & الإعدادات:</strong> توثيق العمليات والتحكم الكامل بالنظام.</li>
       </ul>`,
   },
   {
-    icon: "📆",
+    icon: "",
     title: "الشريط العلوي والفصل الدراسي",
     selector: ".top-header",
     tab: "matrix",
@@ -2836,12 +2784,12 @@ const ADMIN_TOUR_STEPS = [
       <p>يظهر هنا عنوان الدورة واسم الكلية، بالإضافة إلى:</p>
       <ul>
         <li><strong>محدد الفصل الدراسي:</strong> لتبديل عنوان الفصل (الأول / الثاني / الدور الثاني) ويظهر تلقائياً في الطباعة وملفات Excel.</li>
-        <li><strong>❓ شرح النظام:</strong> لإعادة فتح هذه الجولة التعريفية متى شئت.</li>
-        <li><strong>🔔 جرس الإشعارات:</strong> ينقلك مباشرة لسجل التعديلات والعمليات.</li>
+        <li><strong>شرح النظام:</strong> لإعادة فتح هذه الجولة التعريفية متى شئت.</li>
+        <li><strong>جرس الإشعارات:</strong> ينقلك مباشرة لسجل التعديلات والعمليات.</li>
       </ul>`,
   },
   {
-    icon: "📈",
+    icon: "",
     title: "بطاقات الإحصائيات الفورية (KPIs)",
     selector: ".kpi-grid",
     tab: "matrix",
@@ -2854,21 +2802,21 @@ const ADMIN_TOUR_STEPS = [
       </ul>`,
   },
   {
-    icon: "⚡",
+    icon: "",
     title: "شريط الأدوات السريع",
     selector: ".action-toolbar",
     tab: "matrix",
     body: `
       <p>أهم الإجراءات اليومية بضغطة زر واحدة:</p>
       <ul>
-        <li><strong>⚡ تشغيل التوزيع التلقائي:</strong> يوزّع المدراء والمراقبين بعدالة على جميع المقاعد الشاغرة دون تعارض.</li>
-        <li><strong>+ إضافة قاعة / 📅 إضافة يوم امتحاني:</strong> إضافة سريعة مباشرة من المصفوفة.</li>
-        <li><strong>🔔 إرسال إشعارات للمراقبين:</strong> إرسال جدول كل مراقب كإشعار فوري لموبايله، أو تذكير ليوم محدد، أو عبر واتساب وفايبر.</li>
-        <li><strong>📊 تصدير Excel & 🖨️ طباعة / PDF:</strong> إصدار جداول وكشوفات رسمية جاهزة.</li>
+        <li><strong>تشغيل التوزيع التلقائي:</strong> يوزّع المدراء والمراقبين بعدالة على جميع المقاعد الشاغرة دون تعارض.</li>
+        <li><strong>+ إضافة قاعة / إضافة يوم امتحاني:</strong> إضافة سريعة مباشرة من المصفوفة.</li>
+        <li><strong>إرسال إشعارات للمراقبين:</strong> إرسال جدول كل مراقب كإشعار فوري لموبايله، أو تذكير ليوم محدد، أو عبر واتساب وفايبر.</li>
+        <li><strong>تصدير Excel & طباعة / PDF:</strong> إصدار جداول وكشوفات رسمية جاهزة.</li>
       </ul>`,
   },
   {
-    icon: "✏️",
+    icon: "",
     title: "وضع المسودة والتراجع الآمن (Draft & Undo)",
     selector: "#draftBanner",
     tab: "matrix",
@@ -2876,13 +2824,13 @@ const ADMIN_TOUR_STEPS = [
       <p>أي تعديل تجريه على المصفوفة يفتح <strong>وضع المسودة</strong> تلقائياً حتى تعدّل براحتك بدون خوف:</p>
       <ul>
         <li><strong>✓ حفظ واعتماد التوزيع:</strong> يثبّت النسخة النهائية المعتمدة.</li>
-        <li><strong>↩️ تراجع خطوة (Undo):</strong> يرجّع آخر حركة (حتى 30 خطوة للخلف!).</li>
-        <li><strong>✕ إلغاء المسودة:</strong> يرجعك لآخر نسخة معتمدة قبل التعديلات.</li>
-        <li><strong>🔄 الرجوع للتوزيع الأصلي:</strong> يعيدك لنسخة التوزيع التلقائي الأولى.</li>
+        <li><strong>↩تراجع خطوة (Undo):</strong> يرجّع آخر حركة (حتى 30 خطوة للخلف!).</li>
+        <li><strong>إلغاء المسودة:</strong> يرجعك لآخر نسخة معتمدة قبل التعديلات.</li>
+        <li><strong>الرجوع للتوزيع الأصلي:</strong> يعيدك لنسخة التوزيع التلقائي الأولى.</li>
       </ul>`,
   },
   {
-    icon: "🔍",
+    icon: "",
     title: "الفلاتر والبحث السريع في المصفوفة",
     selector: ".matrix-filters",
     tab: "matrix",
@@ -2905,12 +2853,12 @@ const ADMIN_TOUR_STEPS = [
         <li><strong>أزرار + و − أعلى كل قاعة:</strong> لتغيير عدد المراقبين المطلوبين في تلك القاعة فوراً.</li>
         <li><strong>اضغط على اسم أي مراقب (أو ⇄):</strong> لاستبداله بمراقب متاح أو <strong>تبادل القاعتين</strong> مع مراقب مكلّف بقاعة أخرى بنفس اليوم!</li>
         <li><strong>+ إضافة مراقب:</strong> يعرض لك المتاحين فقط (ويخفي تلقائياً المكلّفين بنفس اليوم أو المجازين).</li>
-        <li><strong>زر ☐ داخل المربع:</strong> لتعطيل القاعة في ذلك اليوم (<strong>قاعة غير مستخدمة</strong>).</li>
-        <li><strong>عمود العمليات ⚙️:</strong> توزيع شواغر هذا اليوم فقط (⇄)، تعديل المادة والوقت (✏️)، أو تفريغ اليوم (🗑️).</li>
+        <li><strong>زر داخل المربع:</strong> لتعطيل القاعة في ذلك اليوم (<strong>قاعة غير مستخدمة</strong>).</li>
+        <li><strong>عمود العمليات :</strong> توزيع شواغر هذا اليوم فقط (⇄)، تعديل المادة والوقت ()، أو تفريغ اليوم ().</li>
       </ul>`,
   },
   {
-    icon: "🎓",
+    icon: "",
     title: "ملخص الحصص حسب اللقب العلمي",
     selector: ".matrix-card-footer",
     tab: "matrix",
@@ -2918,7 +2866,7 @@ const ADMIN_TOUR_STEPS = [
       <p>أسفل المصفوفة يظهر ملخص فوري لعدالة التوزيع حسب كل لقب علمي (أ.د.، أ.م.د.، د.، م.م.) مع مجموع الشواغر والموزّعين وإجمالي المقاعد.</p>`,
   },
   {
-    icon: "📅",
+    icon: "",
     title: "قسم إعداد أيام الامتحانات",
     selector: "#tab-setup",
     tab: "setup",
@@ -2931,7 +2879,7 @@ const ADMIN_TOUR_STEPS = [
       </ul>`,
   },
   {
-    icon: "🛡️",
+    icon: "",
     title: "قسم اللجنة الامتحانية والحصص والألقاب",
     selector: "#tab-committees",
     tab: "committees",
@@ -2944,20 +2892,20 @@ const ADMIN_TOUR_STEPS = [
       </ul>`,
   },
   {
-    icon: "👥",
+    icon: "",
     title: "قسم التدريسيين وأكواد دخول الموبايل",
     selector: "#tab-proctors",
     tab: "proctors",
     body: `
       <p>إدارة كاملة للكادر التدريسي وبوابة المراقب:</p>
       <ul>
-        <li><strong>📥 استيراد من Excel:</strong> ارفع ملف إكسل لإضافة عشرات التدريسيين دفعة واحدة.</li>
-        <li><strong>🔑 توليد أكواد دخول للجميع:</strong> ينشئ كوداً سرياً لكل تدريسي (مثل <code>UOB-XXXX-XXXX</code>) ليدخل به من موبايله ويثبّت التطبيق.</li>
+        <li><strong>استيراد من Excel:</strong> ارفع ملف إكسل لإضافة عشرات التدريسيين دفعة واحدة.</li>
+        <li><strong>توليد أكواد دخول للجميع:</strong> ينشئ كوداً سرياً لكل تدريسي (مثل <code>UOB-XXXX-XXXX</code>) ليدخل به من موبايله ويثبّت التطبيق.</li>
         <li>تقدر تحدد <strong>أيام عدم التفرغ / الإجازات</strong> أو <strong>رصيد مخصص</strong> لأي تدريسي من زر <strong>تعديل</strong>.</li>
       </ul>`,
   },
   {
-    icon: "🕒",
+    icon: "",
     title: "سجل التعديلات والعمليات (Audit Log)",
     selector: "#tab-audit",
     tab: "audit",
@@ -2965,32 +2913,32 @@ const ADMIN_TOUR_STEPS = [
       <p>يوثّق كل عملية تتم بالنظام بالتاريخ والوقت واسم الأدمن المنفّذ (توزيع تلقائي، تبديل، إرسال إشعارات، إضافة تدريسي...) لضمان الشفافية والمراجعة.</p>`,
   },
   {
-    icon: "⚙️",
+    icon: "",
     title: "الإعدادات الشاملة والنسخ الاحتياطي",
     selector: "#tab-settings",
     tab: "settings",
     body: `
       <p>لوحة التحكم الكاملة بخصائص النظام:</p>
       <ul>
-        <li><strong>🎛️ تشغيل/إطفاء الميزات:</strong> يمكنك تفعيل أو إخفاء أي ميزة في النظام فوراً.</li>
-        <li><strong>🏛️ هوية الجامعة والكلية:</strong> تعديل الأسماء الظاهرة في الواجهة والطباعة.</li>
-        <li><strong>👥 حسابات الأدمن:</strong> إضافة مساعد أدمن أو تغيير كلمات المرور.</li>
-        <li><strong>💾 النسخ الاحتياطي والاستعادة:</strong> تحميل نسخة كاملة (<code>.db</code>) واستعادتها بأي وقت.</li>
+        <li><strong>تشغيل/إطفاء الميزات:</strong> يمكنك تفعيل أو إخفاء أي ميزة في النظام فوراً.</li>
+        <li><strong>هوية الجامعة والكلية:</strong> تعديل الأسماء الظاهرة في الواجهة والطباعة.</li>
+        <li><strong>حسابات الأدمن:</strong> إضافة مساعد أدمن أو تغيير كلمات المرور.</li>
+        <li><strong>النسخ الاحتياطي والاستعادة:</strong> تحميل نسخة كاملة (<code>.db</code>) واستعادتها بأي وقت.</li>
       </ul>
-      <div class="tour-tip">🎉 هسه صرت جاهز 100%! اضغط «إنهاء الشرح» للعودة مباشرة إلى المصفوفة الشاملة.</div>`,
+      <div class="tour-tip">هسه صرت جاهز 100%! اضغط «إنهاء الشرح» للعودة مباشرة إلى المصفوفة الشاملة.</div>`,
   },
 ];
 
 const DOCTOR_TOUR_STEPS = [
   {
-    icon: "👋",
+    icon: "",
     title: "أهلاً بك في بوابة التدريسي للمراقبات!",
     selector: null,
     body: `
       <p>شرح سريع لأول مرة يوضّح لك كيف تتابع مراقباتك وتستلم الإشعارات على موبايلك بكل سهولة:</p>
       <ul>
         <li>دخولك محفوظ تلقائياً على هذا الجهاز بدون الحاجة لإدخال الكود كل مرة.</li>
-        <li>يمكنك إعادة هذا الشرح في أي وقت من زر <strong>«❓ شرح»</strong> بالأعلى.</li>
+        <li>يمكنك إعادة هذا الشرح في أي وقت من زر <strong>«شرح»</strong> بالأعلى.</li>
       </ul>`,
   },
   {
@@ -3001,27 +2949,27 @@ const DOCTOR_TOUR_STEPS = [
     body: `
       <p>اضغط على زر <strong>الثلاث نقاط (⋮)</strong> بالأعلى للوصول لجميع الأوامر:</p>
       <ul>
-        <li><strong>📲 تثبيت على الشاشة الرئيسية:</strong> لإضافة التطبيق كأيقونة على موبايلك.</li>
-        <li><strong>🔔 تفعيل إشعارات الموبايل:</strong> لاستلام التنبيهات الفورية.</li>
-        <li><strong>🖨️ طباعة جدولي & ❓ شرح البوابة & ↪ تسجيل الخروج.</strong></li>
+        <li><strong>تثبيت على الشاشة الرئيسية:</strong> لإضافة التطبيق كأيقونة على موبايلك.</li>
+        <li><strong>تفعيل إشعارات الموبايل:</strong> لاستلام التنبيهات الفورية.</li>
+        <li><strong>طباعة جدولي & شرح البوابة & ↪ تسجيل الخروج.</strong></li>
       </ul>`,
   },
   {
-    icon: "📊",
+    icon: "",
     title: "بطاقة بياناتك وحصتك من المراقبات",
     selector: ".doc-welcome-card",
     body: `
       <p>تعرض لك إجمالي المراقبات المقررة لك، حصتك الكلية، المتبقي من رصيدك، وعدد المرات المكلّف فيها كـ <strong>مدير قاعة</strong>.</p>`,
   },
   {
-    icon: "📱",
+    icon: "",
     title: "اختيار تطبيق استلام الرسائل (واتساب / فايبر)",
     selector: "#dpChannelCard",
     body: `
       <p>بضغطة زر واحدة حدّد أين تحب تستلم رسائل وتذكيرات المراقبة (<strong>واتساب</strong> أو <strong>فايبر</strong> أو كلاهما)، وسيتحدّث اختيارك تلقائياً في لوحة اللجنة الامتحانية!</p>`,
   },
   {
-    icon: "📅",
+    icon: "",
     title: "جدول القاعات المكلّف بها",
     selector: "#dpScheduleContainer",
     body: `
@@ -3042,15 +2990,11 @@ function maybeStartFirstTimeTour(role) {
   if (!key || localStorage.getItem(key) === "1") return;
   if (activeTourState.active) return;
 
-  const splash = document.getElementById("athenaSplash");
-  const splashVisible = splash && !splash.classList.contains("hidden");
-  const delay = splashVisible ? 2200 : 400;
-
   setTimeout(() => {
     if (currentAuthRole !== role) return;
     if (localStorage.getItem(key) === "1") return;
     startGuidedTour(role, false);
-  }, delay);
+  }, 350);
 }
 
 function startGuidedTour(role, forceManual = false) {
@@ -3109,7 +3053,7 @@ function renderCurrentTourStep() {
   const total = steps.length;
   document.getElementById("tourStepPill").textContent = `خطوة ${index + 1} من ${total}`;
   document.getElementById("tourProgressFill").style.width = `${Math.round(((index + 1) / total) * 100)}%`;
-  document.getElementById("tourIcon").textContent = step.icon || "✨";
+  document.getElementById("tourIcon").textContent = String(index + 1);
   document.getElementById("tourTitle").textContent = step.title;
   document.getElementById("tourBody").innerHTML = step.body;
 

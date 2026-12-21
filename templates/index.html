@@ -10,8 +10,8 @@
   <meta name="apple-mobile-web-app-title" content="المراقبات" />
   <meta name="mobile-web-app-capable" content="yes" />
   <link rel="manifest" href="/manifest.webmanifest" />
-  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png" />
-  <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png" />
+  <link rel="apple-touch-icon" href="/static/images/apple-touch-icon.png?v=19" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/static/images/icon-192.png?v=19" />
   <script>
     // Capture PWA install event immediately before DOM/fonts finish loading
     window.__deferredPwaPrompt = null;
@@ -26,80 +26,54 @@
       navigator.serviceWorker.register("/sw.js", { scope: "/" }).catch(function () {});
     }
   </script>
-  <title>نظام توزيع المراقبات الامتحانية — جامعة بابل</title>
+  <title>نظام توزيع المراقبات الامتحانية — UOB</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=18" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=19" />
 </head>
 <body>
-  <!-- ==================== ATHENA CODE REAL LOGO EVENT (ON REFRESH / LOGIN) ==================== -->
-  <div id="athenaSplash" class="athena-splash no-print" onclick="dismissSplash()">
-    <div class="real-logo-stage">
-      <div class="real-logo-ring r1"></div>
-      <div class="real-logo-ring r2"></div>
-      <div class="real-logo-frame">
-        <img src="{{ url_for('static', filename='images/athena-code-logo.jpg') }}?v=7" alt="ATHENA CODE Development Team" class="real-logo-img" />
-        <div class="real-logo-sheen"></div>
-      </div>
-      <div class="splash-tagline">نظام توزيع المراقبات الامتحانية • كلية تكنولوجيا المعلومات – جامعة بابل</div>
-    </div>
-    <button class="splash-skip-btn" onclick="event.stopPropagation(); dismissSplash();">تخطي ✕</button>
-  </div>
-
   <div id="adminAppShell" class="app-shell">
     <!-- ==================== RIGHT NAVY SIDEBAR ==================== -->
     <aside class="sidebar no-print">
       <div class="sidebar-brand">
         <div class="uob-emblem" aria-hidden="true">
-          <svg viewBox="0 0 64 64" width="54" height="54" fill="none">
-            <circle cx="32" cy="32" r="29" stroke="#E5C068" stroke-width="2" fill="rgba(229,192,104,0.08)"/>
-            <path d="M18 46V24L23 20V16H27V20H37V16H41V20L46 24V46H18Z" stroke="#E5C068" stroke-width="2.2" fill="rgba(229,192,104,0.14)"/>
-            <path d="M27 46V35C27 32.2 29.2 30 32 30C34.8 30 37 32.2 37 35V46" stroke="#E5C068" stroke-width="2.2"/>
-            <path d="M14 48H50" stroke="#E5C068" stroke-width="2.4" stroke-linecap="round"/>
-            <circle cx="32" cy="24" r="2.2" fill="#E5C068"/>
-          </svg>
+          <img src="{{ url_for('static', filename='images/icon-192.png') }}?v=19" alt="UOB" width="58" height="58" style="border-radius:50%;display:block;" />
         </div>
         <div class="uob-title-ar" id="sidebarUniAr">جامعة بابل</div>
-        <div class="uob-title-en" id="sidebarUniEn">University of Babylon</div>
+        <div class="uob-title-en" id="sidebarUniEn">UOB • University of Babylon</div>
       </div>
 
       <nav class="sidebar-nav" role="tablist">
         <button class="side-nav-item active" data-tab="matrix" onclick="switchTab('matrix')">
-          <span class="side-icon">🏠</span>
           <span>الرئيسية (المصفوفة الشاملة)</span>
         </button>
         <button class="side-nav-item" data-tab="setup" onclick="switchTab('setup')">
-          <span class="side-icon">📅</span>
           <span>إعداد أيام الامتحانات</span>
         </button>
         <button class="side-nav-item" data-tab="committees" data-feature="feat_committee_deduction" onclick="switchTab('committees')">
-          <span class="side-icon">🛡️</span>
           <span>اللجنة الامتحانية والحصص</span>
         </button>
         <button class="side-nav-item" data-tab="proctors" onclick="switchTab('proctors')">
-          <span class="side-icon">👥</span>
           <span>التدريسيون والأكواد</span>
         </button>
         <button class="side-nav-item" data-tab="audit" data-feature="feat_audit_log" onclick="switchTab('audit')">
-          <span class="side-icon">🕒</span>
           <span>سجل التعديلات</span>
         </button>
         <button class="side-nav-item" data-tab="settings" onclick="switchTab('settings')">
-          <span class="side-icon">⚙️</span>
           <span>الإعدادات</span>
         </button>
       </nav>
 
       <div class="sidebar-footer">
         <button id="adminInstallPwaBtn" class="btn-doctor-portal-link" onclick="triggerPwaInstall()">
-          <span>📲</span> تثبيت على الشاشة الرئيسية
+          تثبيت على الشاشة الرئيسية
         </button>
         <button class="btn-doctor-portal-link" data-feature="feat_doctor_portal" onclick="openLoginScreen('doctor')">
-          <span>🔑</span> دخول تدريسي بكود
+          دخول تدريسي بكود
         </button>
         <button class="btn-logout" onclick="logoutCurrentUser()">
-          <span>↪</span> تسجيل الخروج
+          تسجيل الخروج
         </button>
       </div>
     </aside>
@@ -110,7 +84,6 @@
       <header class="top-header no-print">
         <div class="top-title-group">
           <div class="top-title-row">
-            <span class="title-cal-icon">📅</span>
             <h1 id="headerExamTitle">نظام توزيع المراقبات الامتحانية</h1>
           </div>
           <p class="top-subtitle" id="headerCollegeName">قسم البرمجيات – كلية تكنولوجيا المعلومات – جامعة بابل</p>
@@ -118,7 +91,6 @@
 
         <div class="top-right-controls">
           <div class="semester-pill" data-feature="feat_semester_selector">
-            <span>📆</span>
             <select id="semesterSelect" onchange="updateSemester(this.value)">
               <option value="الفصل الدراسي الأول 2026-2027">الفصل الدراسي الأول 2026-2027</option>
               <option value="الفصل الدراسي الثاني 2026-2027">الفصل الدراسي الثاني 2026-2027</option>
@@ -133,15 +105,15 @@
               <strong id="loggedInUser">admin</strong>
               <span id="loggedInRoleLabel">اللجنة الامتحانية</span>
             </div>
-            <div class="admin-avatar">👤</div>
+            <div class="admin-avatar">UOB</div>
           </div>
 
           <button class="btn btn-white btn-sm" data-feature="feat_guided_tour" onclick="startGuidedTour('admin', true)" title="بدء جولة تعريفية تشرح جميع أجزاء لوحة الأدمن">
-            ❓ شرح النظام
+            شرح النظام
           </button>
 
-          <button class="bell-btn" data-feature="feat_audit_log" onclick="switchTab('audit')" title="سجل التعديلات والإشعارات">
-            🔔
+          <button class="bell-btn" data-feature="feat_audit_log" onclick="switchTab('audit')" title="سجل التعديلات والإشعارات" aria-label="سجل التعديلات">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 8A6 6 0 0 0 6 8c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/></svg>
             <span class="bell-dot" id="bellDot"></span>
           </button>
         </div>
@@ -175,7 +147,7 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-icon-box bg-green-soft text-green">👥</div>
+              <div class="kpi-icon-box bg-green-soft text-green"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg></div>
               <div class="kpi-text">
                 <div class="kpi-val text-green" id="kpiAssigned">0</div>
                 <div class="kpi-lbl">إجمالي الموزعين</div>
@@ -183,7 +155,7 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-icon-box bg-red-soft text-red">👤</div>
+              <div class="kpi-icon-box bg-red-soft text-red"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg></div>
               <div class="kpi-text">
                 <div class="kpi-val text-red" id="kpiVacant">0</div>
                 <div class="kpi-lbl">المقاعد الشاغرة</div>
@@ -191,7 +163,7 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-icon-box bg-amber-soft text-amber">📅</div>
+              <div class="kpi-icon-box bg-amber-soft text-amber"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></div>
               <div class="kpi-text">
                 <div class="kpi-val text-amber" id="kpiDays">0</div>
                 <div class="kpi-lbl">الأيام الامتحانية</div>
@@ -199,7 +171,7 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-icon-box bg-blue-soft text-blue">🚪</div>
+              <div class="kpi-icon-box bg-blue-soft text-blue"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 21h18"/><path d="M5 21V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v16"/></svg></div>
               <div class="kpi-text">
                 <div class="kpi-val text-blue" id="kpiHalls">0</div>
                 <div class="kpi-lbl">إجمالي القاعات</div>
@@ -207,7 +179,7 @@
             </div>
 
             <div class="kpi-card">
-              <div class="kpi-icon-box bg-purple-soft text-purple">🎓</div>
+              <div class="kpi-icon-box bg-purple-soft text-purple"><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></div>
               <div class="kpi-text">
                 <div class="kpi-val text-purple" id="kpiProctors">0</div>
                 <div class="kpi-lbl">إجمالي التدريسيين</div>
@@ -218,35 +190,35 @@
           <!-- ACTION TOOLBAR ROW -->
           <div class="action-toolbar no-print">
             <button class="btn btn-primary-bright" data-feature="feat_auto_distribute" onclick="runAutoDistribute(false)" title="توزيع تلقائي ذكي للمدراء والمراقبين الشاغرين مع احترام الحصص واللجان">
-              ⚡ تشغيل التوزيع التلقائي
+              تشغيل التوزيع التلقائي
             </button>
             <button class="btn btn-white-strong" data-feature="feat_auto_distribute" onclick="runAutoDistribute(false, null, true)" title="يوزّع المراقبين تلقائياً ويترك لك اختيار مدراء القاعات يدوياً">
-              ⭐ توزيع المراقبين فقط (أختار المدير)
+              توزيع المراقبين فقط (أختار المدير)
             </button>
             <button class="btn btn-white-strong" onclick="openHallModal()">
               + إضافة قاعة
             </button>
             <button class="btn btn-white" onclick="openExamDayModal()">
-              📅 إضافة يوم امتحاني
+              إضافة يوم امتحاني
             </button>
             <button class="btn btn-viber" data-feature="feat_viber_reminder" onclick="openViberModal()">
-              🔔 إرسال إشعارات للمراقبين
+              إرسال إشعارات للمراقبين
             </button>
             <a class="btn btn-excel" data-feature="feat_excel_export" href="/api/export/excel">
-              📊 تصدير Excel (.xlsx)
+              تصدير Excel (.xlsx)
             </a>
             <button class="btn btn-white" data-feature="feat_print_pdf" onclick="window.print()">
-              🖨️ طباعة / PDF
+              طباعة / PDF
             </button>
             <button class="btn btn-white" onclick="switchTab('settings')">
-              ⚙️ إعدادات النظام
+              إعدادات النظام
             </button>
           </div>
 
           <!-- DRAFT EDIT MODE BANNER -->
           <div id="draftBanner" class="draft-banner no-print" data-feature="feat_draft_mode">
             <div class="draft-banner-right">
-              <span class="draft-badge">✏️ وضع تعديل المسودة نشط</span>
+              <span class="draft-badge">وضع تعديل المسودة نشط</span>
               <span class="draft-info" id="draftInfoText">يمكنك إجراء التعديلات على التوزيع حالياً، وسيتم اعتمادها عند الحفظ.</span>
             </div>
             <div class="draft-banner-actions">
@@ -254,13 +226,13 @@
                 ✓ حفظ واعتماد التوزيع
               </button>
               <button class="btn btn-white btn-sm" id="btnUndo" onclick="undoDraftStep()">
-                ↩️ تراجع خطوة
+                ↩تراجع خطوة
               </button>
               <button class="btn btn-discard btn-sm" onclick="discardDraft()">
-                ✕ إلغاء المسودة
+                إلغاء المسودة
               </button>
               <button class="btn btn-white btn-sm" id="btnRevertOrig" onclick="revertToOriginal()">
-                🔄 الرجوع للتوزيع الأصلي
+                الرجوع للتوزيع الأصلي
               </button>
             </div>
           </div>
@@ -269,7 +241,7 @@
           <div class="matrix-card">
             <div class="matrix-card-header no-print">
               <div class="matrix-card-title">
-                <span class="matrix-icon-box">⊞</span>
+                
                 <h2>المصفوفة الشاملة لتوزيع المراقبات</h2>
               </div>
 
@@ -286,7 +258,7 @@
                   <option value="complete">القاعات المكتملة فقط</option>
                 </select>
                 <div class="search-input-wrap">
-                  <span class="search-icon">🔍</span>
+                  <span class="search-icon"><svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg></span>
                   <input type="text" id="matrixSearch" class="filter-search" placeholder="بحث عن تدريسي (الاسم أو المعرف) ..." oninput="renderMatrixTable()" />
                 </div>
               </div>
@@ -303,7 +275,6 @@
             <div class="matrix-card-footer" data-feature="feat_rank_summary">
               <div class="rank-summary-group">
                 <div class="rank-summary-label">
-                  <span>📊</span>
                   <span>ملخص الحصص حسب اللقب العلمي <small class="muted">(للفترة الحالية)</small></span>
                 </div>
                 <div class="rank-chips-row" id="rankSummaryChips"></div>
@@ -311,21 +282,18 @@
 
               <div class="footer-totals-group">
                 <div class="footer-total-pill pill-vacant">
-                  <span class="ft-icon">⚠️</span>
                   <div>
                     <div class="ft-lbl">الشاغر</div>
                     <div class="ft-val" id="ftVacant">0</div>
                   </div>
                 </div>
                 <div class="footer-total-pill pill-assigned">
-                  <span class="ft-icon">👥</span>
                   <div>
                     <div class="ft-lbl">الموزعين</div>
                     <div class="ft-val" id="ftAssigned">0</div>
                   </div>
                 </div>
                 <div class="footer-total-pill pill-seats">
-                  <span class="ft-icon">🪑</span>
                   <div>
                     <div class="ft-lbl">إجمالي المقاعد</div>
                     <div class="ft-val" id="ftTotal">0</div>
@@ -461,8 +429,8 @@
               <p class="muted">الأدمن فقط يملك صلاحية إنشاء أو إلغاء كود الدخول لكل دكتور ليقوم بتسجيل الدخول ومعرفة قاعاته وأوقاته.</p>
             </div>
             <div class="btn-group-sm">
-              <button class="btn btn-excel" data-feature="feat_excel_import" onclick="openModal('importExcelModal')">📥 استيراد من Excel</button>
-              <button class="btn btn-viber" data-feature="feat_doctor_portal" onclick="generateAllAccessCodes(false)">🔑 توليد أكواد دخول للجميع</button>
+              <button class="btn btn-excel" data-feature="feat_excel_import" onclick="openModal('importExcelModal')">استيراد من Excel</button>
+              <button class="btn btn-viber" data-feature="feat_doctor_portal" onclick="generateAllAccessCodes(false)">توليد أكواد دخول للجميع</button>
               <button class="btn btn-primary-bright" onclick="openProctorModal()">+ إضافة تدريسي جديد</button>
             </div>
           </div>
@@ -544,12 +512,12 @@
           <div class="card" style="margin-bottom: 16px;">
             <div class="card-header-row wrap">
               <div>
-                <h3 class="card-title">🎛️ لوحة إطفاء وتشغيل خيارات وميزات النظام (صلاحية الأدمن فقط)</h3>
+                <h3 class="card-title">لوحة إطفاء وتشغيل خيارات وميزات النظام (صلاحية الأدمن فقط)</h3>
                 <p class="muted small">يمكن للأدمن تشغيل أو إطفاء أي خيار في النظام بشكل فوري، ويُحفظ التغيير تلقائياً في قاعدة البيانات.</p>
               </div>
               <div class="btn-group-sm">
-                <button class="btn btn-approve btn-sm" onclick="setAllFeatures(true)">✅ تشغيل جميع الخيارات</button>
-                <button class="btn btn-white btn-sm" onclick="setMinimalFeatures()">⚡ الوضع المبسط (الأساسيات فقط)</button>
+                <button class="btn btn-approve btn-sm" onclick="setAllFeatures(true)">تشغيل جميع الخيارات</button>
+                <button class="btn btn-white btn-sm" onclick="setMinimalFeatures()">الوضع المبسط (الأساسيات فقط)</button>
               </div>
             </div>
             <div id="featureFlagsGrid" class="feature-flags-grid"></div>
@@ -577,8 +545,8 @@
             </div>
             <div class="btn-group-sm">
               <button class="btn btn-approve" onclick="saveGeneralSettings()">✓ حفظ الإعدادات</button>
-              <button class="btn btn-discard" onclick="clearAllAssignments()">🧹 تفريغ جميع التكليفات</button>
-              <button class="btn btn-white" data-feature="feat_auto_distribute" onclick="runAutoDistribute(true)">🔄 مسح وإعادة التوزيع التلقائي بالكامل</button>
+              <button class="btn btn-discard" onclick="clearAllAssignments()">تفريغ جميع التكليفات</button>
+              <button class="btn btn-white" data-feature="feat_auto_distribute" onclick="runAutoDistribute(true)">مسح وإعادة التوزيع التلقائي بالكامل</button>
             </div>
           </div>
 
@@ -587,7 +555,7 @@
             <div class="card">
               <div class="card-header-row wrap">
                 <div>
-                  <h3 class="card-title">👥 حسابات الأدمن والصلاحيات</h3>
+                  <h3 class="card-title">حسابات الأدمن والصلاحيات</h3>
                   <p class="muted small">إضافة مساعد أدمن، تغيير كلمة المرور، أو تعطيل الحسابات.</p>
                 </div>
                 <button id="btnAddAdminUser" class="btn btn-primary-bright btn-sm" onclick="openAdminModal()">+ إضافة أدمن</button>
@@ -608,17 +576,17 @@
             </div>
 
             <div class="card" data-feature="feat_backup_restore">
-              <h3 class="card-title">💾 النسخ الاحتياطي والاستعادة (Backup & Restore)</h3>
+              <h3 class="card-title">النسخ الاحتياطي والاستعادة (Backup & Restore)</h3>
               <p class="muted small">احتفظ بنسخة آمنة من قاعدة البيانات (التدريسيين، القاعات، الجدول، الأكواد) واستعدها في أي وقت.</p>
               <div style="margin-top: 14px; display:flex; flex-direction:column; gap:12px;">
                 <a class="btn btn-approve" href="/api/backup/download">
-                  ⬇️ تحميل نسخة احتياطية كاملة (.db)
+                  تحميل نسخة احتياطية كاملة (.db)
                 </a>
                 <div class="backup-restore-box">
                   <label for="restoreDbFile" style="font-size:12.5px;font-weight:700;display:block;margin-bottom:6px;">استعادة نسخة احتياطية محفوظة (.db أو .json):</label>
                   <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
                     <input type="file" id="restoreDbFile" accept=".db,.json" class="input input-sm" style="flex:1;" />
-                    <button class="btn btn-discard btn-sm" onclick="uploadRestoreBackup()">⬆️ استعادة النسخة</button>
+                    <button class="btn btn-discard btn-sm" onclick="uploadRestoreBackup()">استعادة النسخة</button>
                   </div>
                 </div>
               </div>
@@ -628,10 +596,10 @@
           <div class="card" id="systemResetCard" style="margin-bottom: 16px; border: 1.5px solid #fecaca; background: #fffafa;">
             <div class="card-header-row wrap">
               <div>
-                <h3 class="card-title" style="color:#991b1b;">🔄 تصفير النظام لبداية رسمية (مع الإبقاء على أسماء التدريسيين)</h3>
+                <h3 class="card-title" style="color:#991b1b;">تصفير النظام لبداية رسمية (مع الإبقاء على أسماء التدريسيين)</h3>
                 <p class="muted small">يمسح كل بيانات التجربة (المراقبات، أعضاء اللجنة الامتحانية والعلمية، الأيام، أكواد الدخول، الإشعارات، المسودات، وسجل التعديلات) ويُبقي <strong>أسماء التدريسيين</strong> والألقاب العلمية والقاعات وحسابات الأدمن وإعدادات الكلية بدون تصفير قاعدة البيانات.</p>
               </div>
-              <button class="btn btn-discard" onclick="openResetCycleModal()">🔄 تصفير النظام لبداية رسمية</button>
+              <button class="btn btn-discard" onclick="openResetCycleModal()">تصفير النظام لبداية رسمية</button>
             </div>
           </div>
 
@@ -646,11 +614,10 @@
       <!-- PAGE FOOTER -->
       <footer class="app-footer no-print">
         <div class="footer-right">
-          <span>🏛️</span>
           <span id="footerCollegeName">قسم البرمجيات – كلية تكنولوجيا المعلومات – جامعة بابل</span>
         </div>
         <div class="footer-left">
-          <span class="muted">تطوير فريق <strong>ATHENA CODE</strong></span>
+          <span class="muted"><strong>UOB</strong> • جامعة بابل</span>
           <span>•</span>
           <span>v1.0.0</span>
         </div>
@@ -662,7 +629,7 @@
   <div id="doctorPortal" class="doctor-portal hidden">
     <header class="doc-portal-header">
       <div class="doc-portal-brand">
-        <div class="doc-emblem">🏛️</div>
+        <div class="doc-emblem">UOB</div>
         <div>
           <h1 id="dpUniTitle">جامعة بابل — بوابة التدريسي</h1>
           <p id="dpCollegeSubtitle">قسم البرمجيات – كلية تكنولوجيا المعلومات</p>
@@ -674,24 +641,19 @@
         </button>
         <div id="dpActionsDropdown" class="dp-dropdown-menu hidden">
           <button id="dpInstallPwaBtn" type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); triggerPwaInstall();">
-            <span>📲</span>
             <span>تثبيت على الشاشة الرئيسية</span>
           </button>
           <button id="dpPushToggleBtn" type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); toggleDoctorPushSubscription();">
-            <span>🔔</span>
             <span id="dpPushToggleLabel">تفعيل إشعارات الموبايل</span>
           </button>
           <button type="button" class="dp-dropdown-item" data-feature="feat_guided_tour" onclick="closeDoctorMenu(); startGuidedTour('doctor', true);">
-            <span>❓</span>
             <span>شرح البوابة</span>
           </button>
           <button type="button" class="dp-dropdown-item" onclick="closeDoctorMenu(); window.print();">
-            <span>🖨️</span>
             <span>طباعة جدولي</span>
           </button>
           <div class="dp-dropdown-divider"></div>
           <button type="button" class="dp-dropdown-item danger" onclick="closeDoctorMenu(); logoutCurrentUser();">
-            <span>↪</span>
             <span>تسجيل الخروج</span>
           </button>
         </div>
@@ -721,11 +683,11 @@
       <div class="card no-print" style="margin-top: 16px;" id="dpNotificationsCard">
         <div class="card-header-row wrap">
           <div style="display:flex;align-items:center;gap:8px;">
-            <h3 class="card-title" style="margin:0;">🔔 الإشعارات والتنبيهات من اللجنة الامتحانية</h3>
+            <h3 class="card-title" style="margin:0;">الإشعارات والتنبيهات من اللجنة الامتحانية</h3>
             <span id="dpUnreadBadge" class="badge badge-red hidden">0 جديد</span>
           </div>
           <div class="btn-group-sm">
-            <button class="btn btn-white btn-sm" onclick="refreshDoctorNotifications(true)">🔄 تحديث</button>
+            <button class="btn btn-white btn-sm" onclick="refreshDoctorNotifications(true)">تحديث</button>
             <button id="dpMarkAllReadBtn" class="btn btn-approve btn-sm hidden" onclick="markAllDoctorNotificationsRead()">✓ تحديد الكل كمقروء</button>
           </div>
         </div>
@@ -736,24 +698,21 @@
       <div class="card no-print" style="margin-top: 16px;" id="dpChannelCard">
         <div class="card-header-row wrap" style="margin-bottom: 10px;">
           <div>
-            <h3 class="card-title" style="margin:0;">📱 أين تفضّل استلام رسائل المراقبة؟</h3>
+            <h3 class="card-title" style="margin:0;">أين تفضّل استلام رسائل المراقبة؟</h3>
             <p class="muted small" style="margin-top:3px;">اختر التطبيق المفضّل بضغطة واحدة، وسيتحدّث تلقائياً لدى اللجنة الامتحانية:</p>
           </div>
-          <span id="dpActiveChannelBadge" class="badge badge-blue">💬+📱 واتساب وفايبر</span>
+          <span id="dpActiveChannelBadge" class="badge badge-blue">+واتساب وفايبر</span>
         </div>
         <div class="dp-channel-picker" id="dpChannelPicker">
           <button type="button" class="dp-channel-btn ch-whatsapp" data-channel="whatsapp" onclick="selectDoctorNotifyChannel('whatsapp')">
-            <span class="ch-icon">💬</span>
             <span>واتساب (WhatsApp)</span>
             <span class="ch-check">✓</span>
           </button>
           <button type="button" class="dp-channel-btn ch-viber" data-channel="viber" onclick="selectDoctorNotifyChannel('viber')">
-            <span class="ch-icon">📱</span>
             <span>فايبر (Viber)</span>
             <span class="ch-check">✓</span>
           </button>
           <button type="button" class="dp-channel-btn ch-both" data-channel="both" onclick="selectDoctorNotifyChannel('both')">
-            <span class="ch-icon">💬📱</span>
             <span>واتساب وفايبر معاً</span>
             <span class="ch-check">✓</span>
           </button>
@@ -763,7 +722,7 @@
       <div class="card" style="margin-top: 16px;">
         <div class="card-header-row">
           <div>
-            <h3 class="card-title">📅 جدول القاعات والمراقبات المكلّف بها</h3>
+            <h3 class="card-title">جدول القاعات والمراقبات المكلّف بها</h3>
             <p class="muted small">يعرض هذا الجدول جميع القاعات والأيام والأوقات المحددة لك من قِبل اللجنة الامتحانية.</p>
           </div>
         </div>
@@ -771,7 +730,7 @@
       </div>
 
       <p class="doc-readonly-note no-print">
-        🔒 هذا الحساب مخصص لعرض جدول مراقباتك فقط — صلاحية تعديل التوزيع وإنشاء الأكواد حصرية للجنة الامتحانية (الأدمن).
+        هذا الحساب مخصص لعرض جدول مراقباتك فقط — صلاحية تعديل التوزيع وإنشاء الأكواد حصرية للجنة الامتحانية (الأدمن).
       </p>
     </main>
   </div>
@@ -788,17 +747,17 @@
       </div>
       <div class="modal-body">
         <div id="pickerRoleToggle" class="role-toggle-row hidden">
-          <button type="button" id="roleBtnManager" class="role-pill" onclick="switchPickerRole('manager')">⭐ تعيين كـ مدير قاعة</button>
-          <button type="button" id="roleBtnProctor" class="role-pill active" onclick="switchPickerRole('proctor')">👤 إضافة كـ مراقب</button>
+          <button type="button" id="roleBtnManager" class="role-pill" onclick="switchPickerRole('manager')">تعيين كـ مدير قاعة</button>
+          <button type="button" id="roleBtnProctor" class="role-pill active" onclick="switchPickerRole('proctor')">إضافة كـ مراقب</button>
         </div>
 
         <!-- Two-mode Swap / Replace tabs (shown when replacing an existing proctor) -->
         <div id="pickerSwapTabs" class="swap-mode-tabs hidden">
           <button type="button" class="swap-tab active" data-mode="all" onclick="setPickerSwapMode('all')">
-            📋 عرض الكل (<span id="countAllTab">0</span>)
+            عرض الكل (<span id="countAllTab">0</span>)
           </button>
           <button type="button" class="swap-tab" data-mode="free" onclick="setPickerSwapMode('free')">
-            ✅ استبدال بمراقب متاح (<span id="countFreeTab">0</span>)
+            استبدال بمراقب متاح (<span id="countFreeTab">0</span>)
           </button>
           <button type="button" class="swap-tab" data-mode="swap" onclick="setPickerSwapMode('swap')">
             ⇄ تبادل مع مكلّف في قاعة أخرى (<span id="countSwapTab">0</span>)
@@ -821,7 +780,7 @@
     <div class="modal modal-lg">
       <div class="modal-header">
         <div>
-          <h3>🔔 مركز إرسال الإشعارات للمراقبين</h3>
+          <h3>مركز إرسال الإشعارات للمراقبين</h3>
           <p class="muted small">أرسل إشعارات فورية مباشرة إلى موبايل وحساب كل مراقب داخل النظام، أو عبر واتساب وفايبر.</p>
         </div>
         <button class="icon-btn" onclick="closeModal('viberModal')">×</button>
@@ -829,10 +788,10 @@
       <div class="modal-body">
         <div class="swap-mode-tabs" id="notifCenterTabs" style="margin-bottom:14px;">
           <button type="button" class="swap-tab active" data-ntab="messaging" onclick="switchNotifCenterTab('messaging')">
-            📱 رسائل واتساب / فايبر
+            رسائل واتساب / فايبر
           </button>
           <button type="button" class="swap-tab" data-ntab="instant" onclick="switchNotifCenterTab('instant')">
-            🔔 إشعارات داخل التطبيق (اختياري)
+            إشعارات داخل التطبيق (اختياري)
           </button>
         </div>
 
@@ -855,25 +814,25 @@
 
           <div class="notif-quick-grid">
             <div class="notif-action-box">
-              <h4>⚡ إرسال جدول المراقبات لكل مراقب</h4>
+              <h4>إرسال جدول المراقبات لكل مراقب</h4>
               <p class="muted small">يُنشئ إشعاراً مخصصاً لكل مراقب يتضمن أيامه وقاعاته وأوقاته ودوره، ويصل فوراً لموبايله وصندوق إشعاراته.</p>
               <button class="btn btn-primary-bright" style="width:100%;margin-top:8px;" onclick="sendInstantNotification('schedule_all')">
-                🚀 إرسال جدول كل مراقب للجميع الآن
+                إرسال جدول كل مراقب للجميع الآن
               </button>
             </div>
 
             <div class="notif-action-box">
-              <h4>⏰ تذكير مراقبي يوم امتحاني محدد</h4>
+              <h4>تذكير مراقبي يوم امتحاني محدد</h4>
               <p class="muted small">يرسل تذكيراً فورياً فقط للمراقبين المكلّفين في اليوم المختار مع اسم القاعة والوقت.</p>
               <div style="display:flex;gap:8px;margin-top:8px;">
                 <select id="notifDaySelect" class="input input-sm" style="flex:1;"></select>
-                <button class="btn btn-approve btn-sm" onclick="sendInstantNotification('day_reminder')">⏰ إرسال التذكير</button>
+                <button class="btn btn-approve btn-sm" onclick="sendInstantNotification('day_reminder')">إرسال التذكير</button>
               </div>
             </div>
           </div>
 
           <div class="notif-action-box" style="margin-top:12px;">
-            <h4>📢 إرسال إشعار عام مخصص لجميع المراقبين</h4>
+            <h4>إرسال إشعار عام مخصص لجميع المراقبين</h4>
             <div class="form-group" style="margin-top:8px;">
               <label for="notifCustomTitle">عنوان الإشعار</label>
               <input type="text" id="notifCustomTitle" class="input" placeholder="مثلاً: تنويه هام من اللجنة الامتحانية" />
@@ -887,7 +846,7 @@
                 <input type="checkbox" id="notifOnlyAssigned" />
                 <span>إرسال للمراقبين الموزعين فقط</span>
               </label>
-              <button class="btn btn-viber" onclick="sendInstantNotification('custom_all')">📨 إرسال الإشعار للجميع</button>
+              <button class="btn btn-viber" onclick="sendInstantNotification('custom_all')">إرسال الإشعار للجميع</button>
             </div>
           </div>
         </div>
@@ -906,7 +865,7 @@
         </div>
       </div>
       <div class="modal-footer">
-        <button class="btn btn-white" onclick="copyAllViberMessages()">📋 نسخ جميع رسائل واتساب/فايبر</button>
+        <button class="btn btn-white" onclick="copyAllViberMessages()">نسخ جميع رسائل واتساب/فايبر</button>
         <button class="btn btn-primary-bright" onclick="closeModal('viberModal')">إغلاق</button>
       </div>
     </div>
@@ -916,7 +875,7 @@
   <div id="pwaInstallGuideModal" class="modal-backdrop hidden no-print" onclick="closeModalOnBackdrop(event, 'pwaInstallGuideModal')">
     <div class="modal modal-sm">
       <div class="modal-header">
-        <h3>📲 إضافة التطبيق للشاشة الرئيسية</h3>
+        <h3>إضافة التطبيق للشاشة الرئيسية</h3>
         <button class="icon-btn" onclick="closeModal('pwaInstallGuideModal')">×</button>
       </div>
       <div class="modal-body" id="pwaInstallGuideBody"></div>
@@ -1119,7 +1078,7 @@
     <div class="modal modal-md">
       <div class="modal-header">
         <div>
-          <h3>📥 استيراد التدريسيين من ملف Excel (.xlsx)</h3>
+          <h3>استيراد التدريسيين من ملف Excel (.xlsx)</h3>
           <p class="muted small">استورد عشرات التدريسيين دفعة واحدة مع مطابقة الألقاب العلمية وتوليد الأكواد تلقائياً.</p>
         </div>
         <button class="icon-btn" onclick="closeModal('importExcelModal')">×</button>
@@ -1128,7 +1087,7 @@
         <div class="import-step-box">
           <strong>الخطوة 1: حمّل القالب الجاهز (اختياري)</strong>
           <p class="muted small" style="margin:4px 0 8px;">الأعمدة المطلوبة بالترتيب: الاسم الكامل، اللقب العلمي (مثل أستاذ أو م.م.)، القسم، رقم الهاتف، لجنة امتحانية (نعم/لا)، لجنة علمية (نعم/لا).</p>
-          <a class="btn btn-excel btn-sm" href="/api/import/template">📄 تحميل قالب Excel الجاهز (.xlsx)</a>
+          <a class="btn btn-excel btn-sm" href="/api/import/template">تحميل قالب Excel الجاهز (.xlsx)</a>
         </div>
         <div class="import-step-box" style="margin-top:12px;">
           <strong>الخطوة 2: اختر ملف Excel لرفعه</strong>
@@ -1137,7 +1096,7 @@
       </div>
       <div class="modal-footer">
         <button class="btn btn-white" onclick="closeModal('importExcelModal')">إلغاء</button>
-        <button class="btn btn-primary-bright" onclick="uploadProctorsExcel()">⬆️ رفع واستيراد التدريسيين</button>
+        <button class="btn btn-primary-bright" onclick="uploadProctorsExcel()">رفع واستيراد التدريسيين</button>
       </div>
     </div>
   </div>
@@ -1179,7 +1138,7 @@
   <div id="resetCycleModal" class="modal-backdrop hidden no-print" onclick="closeModalOnBackdrop(event, 'resetCycleModal')">
     <div class="modal modal-md">
       <div class="modal-header">
-        <h3 style="color:#991b1b;">🔄 تأكيد تصفير النظام لبداية رسمية</h3>
+        <h3 style="color:#991b1b;">تأكيد تصفير النظام لبداية رسمية</h3>
         <button class="icon-btn" onclick="closeModal('resetCycleModal')">×</button>
       </div>
       <div class="modal-body">
@@ -1223,11 +1182,10 @@
     <div class="login-card login-card-branded">
       <div class="login-brand-banner">
         <div class="login-logo-event-wrap" id="loginLogoWrap">
-          <img src="{{ url_for('static', filename='images/athena-code-logo.jpg') }}?v=7" alt="ATHENA CODE" class="login-athena-logo" />
-          <div class="real-logo-sheen"></div>
+          <img src="{{ url_for('static', filename='images/icon-192.png') }}?v=19" alt="UOB" class="login-athena-logo" />
         </div>
         <div class="login-brand-text">
-          <span class="login-gold-pill">ATHENA CODE TEAM</span>
+          <span class="login-gold-pill">UOB • UNIVERSITY OF BABYLON</span>
           <h2>جامعة بابل</h2>
           <p>قسم البرمجيات – كلية تكنولوجيا المعلومات</p>
         </div>
@@ -1236,10 +1194,10 @@
       <div class="login-card-inner">
         <div class="login-mode-tabs">
           <button type="button" id="loginTabDoctor" class="login-tab active" onclick="switchLoginTab('doctor')">
-            🔑 دخول تدريسي بالكود
+            دخول تدريسي بالكود
           </button>
           <button type="button" id="loginTabAdmin" class="login-tab" onclick="switchLoginTab('admin')">
-            🛡️ دخول الأدمن
+            دخول الأدمن
           </button>
         </div>
 
@@ -1281,7 +1239,7 @@
         </form>
 
         <button id="loginInstallPwaBtn" type="button" class="btn btn-white btn-sm" style="width:100%;margin-top:12px;" onclick="triggerPwaInstall()">
-          📲 تثبيت التطبيق على الشاشة الرئيسية للموبايل
+          تثبيت التطبيق على الشاشة الرئيسية للموبايل
         </button>
 
         <button id="loginCancelBtn" class="btn btn-white btn-sm hidden" style="margin-top:10px;" onclick="closeLoginOverlay()">
@@ -1297,14 +1255,14 @@
     <div id="tourSpotlight" class="tour-spotlight"></div>
     <div id="tourCard" class="tour-card">
       <div class="tour-card-top">
-        <div class="tour-step-pill" id="tourStepPill">خطوة 1 من 13</div>
-        <button type="button" class="tour-close-btn" onclick="endGuidedTour(true)" title="تخطي الشرح">تخطي ✕</button>
+        <div class="tour-step-pill" id="tourStepPill">خطوة 1 من 14</div>
+        <button type="button" class="tour-close-btn" onclick="endGuidedTour(true)" title="تخطي الشرح">تخطي ×</button>
       </div>
       <div class="tour-progress-track">
         <div id="tourProgressFill" class="tour-progress-fill" style="width: 10%;"></div>
       </div>
       <div class="tour-card-header">
-        <span class="tour-icon" id="tourIcon">✨</span>
+        <span class="tour-icon" id="tourIcon">1</span>
         <h3 id="tourTitle">مرحباً بك</h3>
       </div>
       <div class="tour-card-body" id="tourBody"></div>
@@ -1319,6 +1277,6 @@
   <!-- GLOBAL TOAST CONTAINER (visible across Admin, Login, and Doctor Portal) -->
   <div id="toastContainer" class="toast-container no-print"></div>
 
-  <script src="{{ url_for('static', filename='js/app.js') }}?v=18"></script>
+  <script src="{{ url_for('static', filename='js/app.js') }}?v=19"></script>
 </body>
 </html>

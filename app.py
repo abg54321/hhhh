@@ -857,7 +857,7 @@ def api_doctor_push_subscribe():
     test_delivered, _ = send_web_push_to_proctor(
         conn,
         proctor_id,
-        "✅ تم تفعيل إشعارات المراقبة!",
+        "تم تفعيل إشعارات المراقبة!",
         "ستصلك إشعارات اللجنة الامتحانية وتذكيرات القاعات مباشرة على موبايلك.",
         url="/",
         tag="uob-welcome-push",
@@ -909,7 +909,7 @@ def api_doctor_push_unsubscribe():
 def _format_proctor_schedule_notification(proctor: dict, settings: dict) -> tuple[str, str]:
     count = len(proctor["assigned_details"])
     sem = settings.get("semester", "")
-    title = f"📅 جدول مراقباتك ({count} مراقبات) — {sem}" if sem else f"📅 جدول مراقباتك ({count} مراقبات)"
+    title = f"جدول مراقباتك ({count} مراقبات) — {sem}" if sem else f"جدول مراقباتك ({count} مراقبات)"
     lines = []
     for idx, d in enumerate(proctor["assigned_details"], start=1):
         role_ar = "مدير قاعة" if d["role"] == "manager" else "مراقب"
@@ -988,7 +988,7 @@ def api_send_notifications():
         for row in day_assigns:
             role_ar = "مدير القاعة" if row["role"] == "manager" else "مراقب"
             loc = f" ({row['hall_location']})" if row["hall_location"] else ""
-            t = f"⏰ تذكير مراقبة {day_name} ({day_row['exam_date']})"
+            t = f"تذكير مراقبة {day_name} ({day_row['exam_date']})"
             b = f"تذكير بمراقبتك في {row['hall_name']}{loc} بصفتك ({role_ar}) الساعة {exam_time}{subj}."
             targets.append((row["proctor_id"], t, b, "reminder"))
         audit_desc = f"إرسال تذكير يوم {day_name} ({day_row['exam_date']}) لـ {len(targets)} مراقب"
