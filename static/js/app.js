@@ -67,6 +67,15 @@ async function apiFetch(url, options = {}) {
     csrfToken = data.csrf_token;
   }
   if (!res.ok) {
+    if (res.status === 401 && data && data.force_logout) {
+      localStorage.removeItem(SAVED_DOCTOR_CODE_KEY);
+      stopDoctorNotificationPolling();
+      currentAuthRole = "guest";
+      currentDoctorData = null;
+      document.getElementById("adminAppShell")?.classList.add("hidden");
+      document.getElementById("doctorPortal")?.classList.add("hidden");
+      openLoginScreen("admin", false);
+    }
     throw new Error(data.error || "حدث خطأ غير متوقع");
   }
   return data;

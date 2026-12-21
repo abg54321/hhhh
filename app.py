@@ -1,3 +1,4 @@
+import hashlib
 import io
 import json
 import os
@@ -156,12 +157,92 @@ def get_or_create_csrf_token() -> str:
     return token
 
 
+def _password_fingerprint(password_hash: str) -> str:
+    return hashlib.sha256((password_hash or "").encode("utf-8")).hexdigest()[:24]
+
+
+def _validate_current_session() -> bool:
+    """
+    Validates that the logged-in admin or doctor session is still valid in the DB.
+    Immediately invalidates sessions across ALL devices when:
+      - Admin password is changed, admin is deactivated, or admin is deleted.
+      - Doctor access_code is revoked/regenerated or doctor is deactivated.
+    Returns True if valid (or guest), False if session was forcefully invalidated.
+    """
+    role = session.get("role", "guest")
+    if role == "admin":
+        username = session.get("user")
+        pw_fp = session.get("pw_fp")
+        if not username or not pw_fp:
+            session.clear()
+            session["role"] = "guest"
+            return False
+        conn = get_db()
+        row = conn.execute(
+            "SELECT password_hash, active, full_name, role_label, can_manage_admins FROM admin_users WHERE username = ?",
+            (username,),
+        ).fetchone()
+        conn.close()
+        if not row or not row["active"] or not secrets.compare_digest(pw_fp, _password_fingerprint(row["password_hash"])):
+            session.clear()
+            session["role"] = "guest"
+            return False
+        # Keep session metadata in sync
+        session["full_name"] = row["full_name"] or username
+        session["role_label"] = row["role_label"] or "اللجنة الامتحانية"
+        session["can_manage_admins"] = bool(row["can_manage_admins"])
+        return True
+
+    if role == "doctor":
+        proctor_id = session.get("proctor_id")
+        code_fp = session.get("code_fp")
+        if not proctor_id:
+            session.clear()
+            session["role"] = "guest"
+            return False
+        conn = get_db()
+        row = conn.execute(
+            "SELECT access_code, active FROM proctors WHERE id = ?", (int(proctor_id),)
+        ).fetchone()
+        conn.close()
+        if not row or not row["active"] or not row["access_code"]:
+            session.clear()
+            session["role"] = "guest"
+            return False
+        if code_fp and not secrets.compare_digest(code_fp, _password_fingerprint(row["access_code"])):
+            session.clear()
+            session["role"] = "guest"
+            return False
+        return True
+
+    return True
+
+
 @app.before_request
 def security_guard():
     # Block any direct probing of sensitive file extensions
     path_lower = request.path.lower()
     if any(ext in path_lower for ext in (".py", ".db", ".secret_key", ".vapid", ".env", "..")):
         return jsonify({"error": "الوصول إلى هذا المسار محظور أمنياً."}), 403
+
+    # Enforce live session validity (logs out all other devices immediately on password/code change)
+    if request.path.startswith("/api/") and request.path not in (
+        "/api/auth/admin-login",
+        "/api/auth/doctor-login",
+        "/api/auth/logout",
+    ):
+        prev_role = session.get("role", "guest")
+        valid = _validate_current_session()
+        if not valid and prev_role in ("admin", "doctor") and request.path != "/api/state":
+            return (
+                jsonify(
+                    {
+                        "error": "تم تسجيل خروجك تلقائياً بسبب تغيير كلمة المرور أو تحديث صلاحية الحساب. يرجى تسجيل الدخول مجدداً.",
+                        "force_logout": True,
+                    }
+                ),
+                401,
+            )
 
     # Enforce CSRF token on state-changing API requests (except initial login endpoints)
     if request.method in ("POST", "PUT", "DELETE") and request.path.startswith("/api/"):
@@ -569,6 +650,7 @@ def api_admin_login():
         session.permanent = remember
         session["role"] = "admin"
         session["user"] = admin_row["username"]
+        session["pw_fp"] = _password_fingerprint(admin_row["password_hash"])
         session["full_name"] = admin_row["full_name"] or admin_row["username"]
         session["role_label"] = admin_row["role_label"] or "اللجنة الامتحانية"
         session["can_manage_admins"] = bool(admin_row["can_manage_admins"])
@@ -610,7 +692,7 @@ def api_doctor_login():
         return jsonify({"error": "يرجى إدخال كود الدخول الخاص بك"}), 400
 
     row = conn.execute(
-        "SELECT id, name FROM proctors WHERE UPPER(TRIM(access_code)) = ? AND active = 1",
+        "SELECT id, name, access_code FROM proctors WHERE UPPER(TRIM(access_code)) = ? AND active = 1",
         (access_code,),
     ).fetchone()
     conn.close()
@@ -631,6 +713,7 @@ def api_doctor_login():
     session.permanent = remember
     session["role"] = "doctor"
     session["proctor_id"] = row["id"]
+    session["code_fp"] = _password_fingerprint(row["access_code"])
     csrf_token = get_or_create_csrf_token()
     return jsonify({"success": True, "doctor": build_doctor_portal_data(row["id"]), "csrf_token": csrf_token})
 
@@ -2725,11 +2808,15 @@ def api_update_admin(admin_id: int):
         if len(new_password) < 4:
             conn.close()
             return jsonify({"error": "كلمة المرور الجديدة يجب أن تكون 4 أحرف على الأقل."}), 400
+        new_hash = generate_password_hash(new_password)
         conn.execute(
             "UPDATE admin_users SET full_name = ?, role_label = ?, active = ?, password_hash = ? WHERE id = ?",
-            (full_name, role_label, active, generate_password_hash(new_password), admin_id),
+            (full_name, role_label, active, new_hash, admin_id),
         )
-        log_audit(conn, "تغيير كلمة المرور", f"تم تحديث كلمة مرور الحساب ({existing['username']})", actor=session.get("user", "admin"))
+        # Keep the current device logged in if admin changed their own password, while all other devices are logged out immediately
+        if existing["username"] == session.get("user"):
+            session["pw_fp"] = _password_fingerprint(new_hash)
+        log_audit(conn, "تغيير كلمة المرور", f"تم تحديث كلمة مرور الحساب ({existing['username']}) وتسجيل الخروج من جميع الأجهزة الأخرى", actor=session.get("user", "admin"))
     else:
         conn.execute(
             "UPDATE admin_users SET full_name = ?, role_label = ?, active = ? WHERE id = ?",
@@ -2739,7 +2826,12 @@ def api_update_admin(admin_id: int):
 
     conn.commit()
     conn.close()
-    return jsonify({"success": True, "message": "تم تحديث حساب الأدمن بنجاح.", "state": build_full_state()})
+    msg = (
+        "تم تحديث كلمة المرور بنجاح وتم تسجيل الخروج تلقائياً من جميع الأجهزة الأخرى."
+        if new_password
+        else "تم تحديث حساب الأدمن بنجاح."
+    )
+    return jsonify({"success": True, "message": msg, "state": build_full_state()})
 
 
 @app.route("/api/admins/<int:admin_id>", methods=["DELETE"])
