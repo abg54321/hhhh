@@ -3065,3 +3065,49 @@ input:checked + .slider:before { transform: translateX(-17px); }
   font-size: 15px !important;
   font-weight: 900 !important;
 }
+
+/* ==================== ATHENA CODE DEVELOPER CREDIT BADGE ==================== */
+.athena-credit-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 3px 10px;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #0f2447, #1e3a8a);
+  color: #e5c068 !important;
+  border: 1px solid rgba(229, 192, 104, 0.55);
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+}
+
+.athena-credit-pill strong {
+  color: #ffffff;
+  font-weight: 900;
+  letter-spacing: 0.8px;
+}
+
+.login-dev-credit {
+  margin-top: 16px;
+  padding-top: 12px;
+  border-top: 1px solid #e2e8f0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+}
+
+.dp-dev-footer {
+  margin-top: 14px;
+  padding: 10px 0 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  font-size: 12.5px;
+  font-weight: 700;
+  color: #475569;
+}

@@ -30,7 +30,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=19" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}?v=21" />
 </head>
 <body>
   <div id="adminAppShell" class="app-shell">
@@ -617,7 +617,7 @@
           <span id="footerCollegeName">قسم البرمجيات – كلية تكنولوجيا المعلومات – جامعة بابل</span>
         </div>
         <div class="footer-left">
-          <span class="muted"><strong>UOB</strong> • جامعة بابل</span>
+          <span class="athena-credit-pill">تطوير فريق <strong>ATHENA CODE</strong></span>
           <span>•</span>
           <span>v1.0.0</span>
         </div>
@@ -732,6 +732,10 @@
       <p class="doc-readonly-note no-print">
         هذا الحساب مخصص لعرض جدول مراقباتك فقط — صلاحية تعديل التوزيع وإنشاء الأكواد حصرية للجنة الامتحانية (الأدمن).
       </p>
+      <div class="dp-dev-footer no-print">
+        <span>تطوير وتصميم فريق</span>
+        <strong class="athena-credit-pill">ATHENA CODE</strong>
+      </div>
     </main>
   </div>
 
@@ -1245,6 +1249,11 @@
         <button id="loginCancelBtn" class="btn btn-white btn-sm hidden" style="margin-top:10px;" onclick="closeLoginOverlay()">
           ← العودة للوحة الأدمن
         </button>
+
+        <div class="login-dev-credit">
+          <span>تطوير وتصميم فريق</span>
+          <strong class="athena-credit-pill">ATHENA CODE</strong>
+        </div>
       </div>
     </div>
   </div>
