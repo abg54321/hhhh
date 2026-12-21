@@ -431,7 +431,19 @@ def build_full_state():
 
     conn.close()
 
+    auth_info = None
+    if has_request_context() and get_current_role() == "admin":
+        auth_info = {
+            "role": "admin",
+            "user": session.get("user", "admin"),
+            "full_name": session.get("full_name", "رئيس اللجنة الامتحانية"),
+            "role_label": session.get("role_label", "اللجنة الامتحانية"),
+            "can_manage_admins": bool(session.get("can_manage_admins", False)),
+            "proctor_id": None,
+        }
+
     return {
+        "auth": auth_info,
         "settings": settings,
         "features": {k: is_feature_enabled(settings, k) for k in DEFAULT_FEATURE_FLAGS},
         "ranks": ranks,

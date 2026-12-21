@@ -133,7 +133,11 @@ async function loadState() {
 }
 
 function applyNewState(newState) {
+  const prevAuth = appState ? appState.auth : null;
   appState = newState;
+  if (!appState.auth && prevAuth) {
+    appState.auth = prevAuth;
+  }
   if (newState.features) {
     featureFlags = newState.features;
   }
